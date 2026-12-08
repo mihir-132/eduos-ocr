@@ -1,0 +1,156 @@
+[
+  {
+    "source_filename": "en/en_garbled_layer.pdf",
+    "sha256": "f3d8113edb022045fb4e2ac575f98d101a1f18be3218ce9b65e09c6d1657b37d",
+    "page_number": 1,
+    "language": "eng",
+    "extraction_method": "ocr_tesseract_cli",
+    "text": "Chapter 3: Matter and Energy\n\nPhotosynthesis is defined as the process by which green plants prepare\nfood using sunlight, water and carbon dioxide.\n\nForce refers to a push or a pull acting on an object.\n\nQuestion: What is the SI unit of force?\n\nAnswer: The SI unit of force is the newton.",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was garbled (70 undecodable characters out of 71); used ocr_tesseract_cli [eng]"
+      }
+    ]
+  },
+  {
+    "source_filename": "en/en_mixed.pdf",
+    "sha256": "24b7808ce1fc4de855e069d6f99d3e6da1fd771559e185eb6692f5fcce44c716",
+    "page_number": 1,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "text": "Exercise 3.1\nQ1. Name the gas released during photosynthesis. Ans: Oxygen is released during\nphotosynthesis.\nQ2. Draw a labelled diagram of a plant cell. Ans: A plant cell has a cell wall,\na cell membrane, a nucleus and chloroplasts.\nQ3. Derive the equation v = u + at. Ans: Starting from a = (v - u)/t we get v = u + at.\nQ4: Which organ pumps blood in the human body?\n",
+    "issues": []
+  },
+  {
+    "source_filename": "en/en_mixed.pdf",
+    "sha256": "24b7808ce1fc4de855e069d6f99d3e6da1fd771559e185eb6692f5fcce44c716",
+    "page_number": 2,
+    "language": "eng",
+    "extraction_method": "ocr_tesseract_cli",
+    "text": "Chapter 3: Matter and Energy\n\nPhotosynthesis is defined as the process by which green plants prepare\nfood using sunlight, water and carbon dioxide.\n\nForce refers to a push or a pull acting on an object.\n\nQuestion: What is the SI unit of force?\n\nAnswer: The SI unit of force is the newton.",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesseract_cli [eng]"
+      }
+    ]
+  },
+  {
+    "source_filename": "en/en_scan_image.png",
+    "sha256": "b37942e6ff05226209b0a6c1092030747173a6bad01c5edf042703c28591c6a5",
+    "page_number": 1,
+    "language": "eng",
+    "extraction_method": "ocr_tesseract_cli",
+    "text": "Chapter 3: Matter and Energy\n\nPhotosynthesis is defined as the process by which green plants prepare\nfood using sunlight, water and carbon dioxide.\n\nForce refers to a push or a pull acting on an object.\n\nQuestion: What is the SI unit of force?\n\nAnswer: The SI unit of force is the newton.",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesseract_cli [eng]"
+      }
+    ]
+  },
+  {
+    "source_filename": "en/en_scanned.pdf",
+    "sha256": "26de47306cf8555918abf3b390b13551e550526ed09f353eafd84192b3b09bda",
+    "page_number": 1,
+    "language": "eng",
+    "extraction_method": "ocr_tesseract_cli",
+    "text": "Chapter 3: Matter and Energy\n\nPhotosynthesis is defined as the process by which green plants prepare\nfood using sunlight, water and carbon dioxide.\n\nForce refers to a push or a pull acting on an object.\n\nQuestion: What is the SI unit of force?\n\nAnswer: The SI unit of force is the newton.",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesseract_cli [eng]"
+      }
+    ]
+  },
+  {
+    "source_filename": "en/en_selectable.pdf",
+    "sha256": "36428c3008c62f5481affaad64cbdde37b1ee950eff69a658db8d4ba15ba0c7c",
+    "page_number": 1,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "text": "Chapter 3: Matter and Energy\nPhotosynthesis is defined as the process by which green plants prepare\nfood using sunlight, water and carbon dioxide.\nForce refers to a push or a pull acting on an object.\nQuestion: What is the SI unit of force?\nAnswer: The SI unit of force is the newton.\n",
+    "issues": []
+  },
+  {
+    "source_filename": "en/en_selectable.pdf",
+    "sha256": "36428c3008c62f5481affaad64cbdde37b1ee950eff69a658db8d4ba15ba0c7c",
+    "page_number": 2,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "text": "Exercise 3.1\nQ1. Name the gas released during photosynthesis. Ans: Oxygen is released during\nphotosynthesis.\nQ2. Draw a labelled diagram of a plant cell. Ans: A plant cell has a cell wall,\na cell membrane, a nucleus and chloroplasts.\nQ3. Derive the equation v = u + at. Ans: Starting from a = (v - u)/t we get v = u + at.\nQ4: Which organ pumps blood in the human body?\n",
+    "issues": []
+  },
+  {
+    "source_filename": "en/en_selectable.pdf",
+    "sha256": "36428c3008c62f5481affaad64cbdde37b1ee950eff69a658db8d4ba15ba0c7c",
+    "page_number": 3,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "text": "Revision\nQuestion: What is the SI unit of force?\nAnswer: The SI unit of force is the newton.\nMetal | Symbol | Valency\nSodium | Na | 1\nCalcium | Ca | 2\nAluminium | Al | 3\n",
+    "issues": []
+  },
+  {
+    "source_filename": "gu/gu_scanned.pdf",
+    "sha256": "84f31f9c393e3ad910246004c5d12e479bc8b27a1c768d6e699bea0eb09338c5",
+    "page_number": 1,
+    "language": "guj",
+    "extraction_method": "none",
+    "text": "",
+    "issues": [
+      {
+        "type": "language_pack_missing",
+        "severity": "error",
+        "detail": "Missing traineddata for guj in 'tessdata'. Run: python scripts/download_tessdata.py"
+      },
+      {
+        "type": "unreadable_page",
+        "severity": "error",
+        "detail": "no text could be extracted from this page"
+      }
+    ]
+  },
+  {
+    "source_filename": "gu/gu_selectable.pdf",
+    "sha256": "82320c6a5f997d9b1b3e8c9439c916f1bb83dea909569851e78111de02489217",
+    "page_number": 1,
+    "language": "guj",
+    "extraction_method": "pypdf",
+    "text": "પ્રકરણ 2: બળ અને ગતિ\nપ્રકાશસંશ્લેષણ એટલે લીલા છોડ સૂર્યપ્રકાશની હાજરીમાં પોતાનો ખોરાક\nબનાવવાની પ્રક્રિયા.\nજે બળને કારણે વસ્તુઓ પૃથ્વી તરફ પડે છે, તેને ગુરુત્વાકર્ષણ કહેવાય છે.\nપ્રશ્ન: ભારતની રાજધાની કઈ છે?\nજવાબ: ભારતની રાજધાની નવી દિલ્હી છે.\n",
+    "issues": []
+  },
+  {
+    "source_filename": "hi/hi_scanned.pdf",
+    "sha256": "8e4356844561133b2cb06e352d3525687f70cff07b5347185770a51d0f66ce83",
+    "page_number": 1,
+    "language": "hin",
+    "extraction_method": "none",
+    "text": "",
+    "issues": [
+      {
+        "type": "language_pack_missing",
+        "severity": "error",
+        "detail": "Missing traineddata for hin in 'tessdata'. Run: python scripts/download_tessdata.py"
+      },
+      {
+        "type": "unreadable_page",
+        "severity": "error",
+        "detail": "no text could be extracted from this page"
+      }
+    ]
+  },
+  {
+    "source_filename": "hi/hi_selectable.pdf",
+    "sha256": "2d7fb818c29916dee49650ab4fbfed531e65915770e8ae0445875886b9ad4853",
+    "page_number": 1,
+    "language": "hin",
+    "extraction_method": "pypdf",
+    "text": "अध्याय 2: बल और गति\nप्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे सूर्य के प्रकाश की\nउपस्थिति में अपना भोजन बनाते हैं।\nजिस बल के कारण वस्तुएँ पृथ्वी की ओर गिरती हैं, उसे गुरुत्वाकर्षण कहते हैं।\nप्रश्न: भारत की राजधानी क्या है?\nउत्तर: भारत की राजधानी नई दिल्ली है।\nप्रश्न: सूर्य किस प्रकार का तारा है?\n",
+    "issues": []
+  }
+]

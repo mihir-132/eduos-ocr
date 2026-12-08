@@ -1,0 +1,2 @@
+# Only needed to regenerate the sample fixtures (scripts/make_fixtures.py). Not needed to run the tool or tests.
+reportlab

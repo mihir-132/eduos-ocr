@@ -1,0 +1,13 @@
+# Default run settings. Every key is optional; command-line flags override this file.
+tessdata_dir = "tessdata"     # folder holding eng/hin/guj .traineddata
+ocr_backend = "auto"          # auto | tesserocr | cli  (cli = documented fallback if tesserocr is missing)
+ocr_mode = "auto"             # auto = OCR only blank/garbled pages | always | never
+dpi = 300                     # render resolution for scanned pages
+psm = 3                       # Tesseract page segmentation mode
+min_text_chars = 20           # fewer letters/digits than this = blank page
+garbled_char_ratio = 0.10
+min_script_ratio = 0.50       # share of letters that must be in the expected script
+low_confidence = 60.0         # mean OCR confidence below this -> low_confidence_ocr issue
+unreadable_confidence = 30.0  # below this -> unreadable_page issue
+max_answer_chars = 600
+csv_encoding = "utf-8-sig"    # BOM so Excel on Windows shows Hindi/Gujarati correctly; use "utf-8" for strict tools

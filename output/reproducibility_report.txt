@@ -1,0 +1,8 @@
+Reproducibility check
+A = output/sample_run_a
+B = output/sample_run_b
+MATCH: draft counts
+MATCH: draft IDs
+MATCH: pages.json bytes
+drafts: A=31 B=31
+RESULT: PASS

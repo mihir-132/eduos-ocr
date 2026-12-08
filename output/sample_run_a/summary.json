@@ -1,0 +1,168 @@
+{
+  "input_label": "SAMPLE FIXTURES (authored for testing; NOT the instructor evaluation set)",
+  "input_files": [
+    {
+      "source_filename": "en/en_garbled_layer.pdf",
+      "sha256": "f3d8113edb022045fb4e2ac575f98d101a1f18be3218ce9b65e09c6d1657b37d",
+      "pages": 1,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "ocr_tesseract_cli": 1
+      }
+    },
+    {
+      "source_filename": "en/en_mixed.pdf",
+      "sha256": "24b7808ce1fc4de855e069d6f99d3e6da1fd771559e185eb6692f5fcce44c716",
+      "pages": 2,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "ocr_tesseract_cli": 1,
+        "pypdf": 1
+      }
+    },
+    {
+      "source_filename": "en/en_scan_image.png",
+      "sha256": "b37942e6ff05226209b0a6c1092030747173a6bad01c5edf042703c28591c6a5",
+      "pages": 1,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "ocr_tesseract_cli": 1
+      }
+    },
+    {
+      "source_filename": "en/en_scanned.pdf",
+      "sha256": "26de47306cf8555918abf3b390b13551e550526ed09f353eafd84192b3b09bda",
+      "pages": 1,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "ocr_tesseract_cli": 1
+      }
+    },
+    {
+      "source_filename": "en/en_selectable.pdf",
+      "sha256": "36428c3008c62f5481affaad64cbdde37b1ee950eff69a658db8d4ba15ba0c7c",
+      "pages": 3,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "pypdf": 3
+      }
+    },
+    {
+      "source_filename": "gu/gu_scanned.pdf",
+      "sha256": "84f31f9c393e3ad910246004c5d12e479bc8b27a1c768d6e699bea0eb09338c5",
+      "pages": 1,
+      "languages": [
+        "guj"
+      ],
+      "methods": {
+        "none": 1
+      }
+    },
+    {
+      "source_filename": "gu/gu_selectable.pdf",
+      "sha256": "82320c6a5f997d9b1b3e8c9439c916f1bb83dea909569851e78111de02489217",
+      "pages": 1,
+      "languages": [
+        "guj"
+      ],
+      "methods": {
+        "pypdf": 1
+      }
+    },
+    {
+      "source_filename": "hi/hi_scanned.pdf",
+      "sha256": "8e4356844561133b2cb06e352d3525687f70cff07b5347185770a51d0f66ce83",
+      "pages": 1,
+      "languages": [
+        "hin"
+      ],
+      "methods": {
+        "none": 1
+      }
+    },
+    {
+      "source_filename": "hi/hi_selectable.pdf",
+      "sha256": "2d7fb818c29916dee49650ab4fbfed531e65915770e8ae0445875886b9ad4853",
+      "pages": 1,
+      "languages": [
+        "hin"
+      ],
+      "methods": {
+        "pypdf": 1
+      }
+    }
+  ],
+  "pages_by_language": {
+    "eng": 8,
+    "guj": 2,
+    "hin": 2
+  },
+  "pages_by_method": {
+    "none": 2,
+    "ocr_tesseract_cli": 4,
+    "pypdf": 6
+  },
+  "drafts_by_language": {
+    "eng": 24,
+    "guj": 3,
+    "hin": 4
+  },
+  "drafts_total": 31,
+  "drafts_flagged": 21,
+  "flag_counts": {
+    "answer_truncated_at_paragraph": 1,
+    "duplicate": 17,
+    "missing_answer": 3,
+    "needs_diagram": 2,
+    "needs_worked_explanation": 2,
+    "unsupported_layout": 1
+  },
+  "unresolved_issues": [
+    {
+      "source_filename": "en/en_selectable.pdf",
+      "page_number": 3,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "gu/gu_scanned.pdf",
+      "page_number": 1,
+      "issue_type": "language_pack_missing",
+      "severity": "error",
+      "details": "Missing traineddata for guj in 'tessdata'. Run: python scripts/download_tessdata.py"
+    },
+    {
+      "source_filename": "gu/gu_scanned.pdf",
+      "page_number": 1,
+      "issue_type": "unreadable_page",
+      "severity": "error",
+      "details": "no text could be extracted from this page"
+    },
+    {
+      "source_filename": "hi/hi_scanned.pdf",
+      "page_number": 1,
+      "issue_type": "language_pack_missing",
+      "severity": "error",
+      "details": "Missing traineddata for hin in 'tessdata'. Run: python scripts/download_tessdata.py"
+    },
+    {
+      "source_filename": "hi/hi_scanned.pdf",
+      "page_number": 1,
+      "issue_type": "unreadable_page",
+      "severity": "error",
+      "details": "no text could be extracted from this page"
+    }
+  ],
+  "input_file_count": 9
+}

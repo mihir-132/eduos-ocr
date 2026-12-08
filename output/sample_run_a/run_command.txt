@@ -1,0 +1,1 @@
+python -m eduos_ocr run --input tests/fixtures/sample_inputs --output output/sample_run_a --input-label 'SAMPLE FIXTURES (authored for testing; NOT the instructor evaluation set)'

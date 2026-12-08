@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Language packs are large; fetch them with scripts/download_tessdata.py (MANIFEST.json is tracked).
+tessdata/*.traineddata

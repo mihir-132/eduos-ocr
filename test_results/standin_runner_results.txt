@@ -1,0 +1,67 @@
+RUNNER: scripts/run_tests_without_pytest.py (stand-in; real pytest was NOT used)
+
+PASSED   tests/test_fallback.py::test_blank_page_triggers_ocr_fallback_and_records_method
+PASSED   tests/test_fallback.py::test_corrupt_and_empty_files_do_not_crash
+PASSED   tests/test_fallback.py::test_garbled_text_layer_triggers_ocr_fallback
+PASSED   tests/test_fallback.py::test_image_input_goes_through_ocr_as_page_one
+PASSED   tests/test_fallback.py::test_low_confidence_ocr_is_flagged_and_propagates_to_drafts
+PASSED   tests/test_fallback.py::test_missing_language_pack_is_reported_per_page
+PASSED   tests/test_fallback.py::test_no_ocr_engine_flags_page_instead_of_crashing
+PASSED   tests/test_fallback.py::test_ocr_language_follows_folder_or_override
+PASSED   tests/test_fallback.py::test_ocr_mode_always_runs_ocr_even_on_good_text
+PASSED   tests/test_fallback.py::test_ocr_mode_never_keeps_garbled_text_but_flags_it
+PASSED   tests/test_fallback.py::test_script_mismatch_counts_as_garbled
+PASSED   tests/test_fallback.py::test_very_low_confidence_marks_page_unreadable_and_blocks_drafts
+PASSED   tests/test_generation.py::test_answer_provenance_every_answer_is_verbatim_source_text
+PASSED   tests/test_generation.py::test_diagram_and_worked_explanation_flags
+PASSED   tests/test_generation.py::test_draft_ids_are_deterministic_unique_and_content_sensitive
+PASSED   tests/test_generation.py::test_duplicates_are_flagged_and_point_to_first_occurrence
+PASSED   tests/test_generation.py::test_english_definition_and_explicit_qa_pairs
+PASSED   tests/test_generation.py::test_every_draft_starts_as_draft_with_unknown_reuse_status
+PASSED   tests/test_generation.py::test_gujarati_definitions_and_qa
+PASSED   tests/test_generation.py::test_heading_is_never_glued_into_a_term
+PASSED   tests/test_generation.py::test_hindi_definitions_and_qa
+PASSED   tests/test_generation.py::test_missing_answer_is_flagged_and_never_invented
+PASSED   tests/test_generation.py::test_multiple_choice_options_flag_unsupported_layout
+PASSED   tests/test_generation.py::test_pages_with_unreliable_text_are_skipped
+PASSED   tests/test_generation.py::test_questions_present_but_unparseable_are_reported
+PASSED   tests/test_generation.py::test_same_question_with_different_answer_is_flagged
+PASSED   tests/test_generation.py::test_table_layout_is_flagged_not_converted
+PASSED   tests/test_generation.py::test_text_without_explicit_patterns_produces_no_drafts
+PASSED   tests/test_ocr_real.py::test_english_ocr_on_image_scan
+PASSED   tests/test_ocr_real.py::test_english_ocr_on_scanned_pdf
+PASSED   tests/test_ocr_real.py::test_garbled_text_layer_is_replaced_by_real_ocr_text
+SKIPPED  tests/test_ocr_real.py::test_gujarati_ocr_on_scanned_pdf  -- guj.traineddata (Tesseract Gujarati pack) not installed
+SKIPPED  tests/test_ocr_real.py::test_hindi_ocr_on_scanned_pdf  -- hin.traineddata (Tesseract Hindi pack) not installed
+PASSED   tests/test_ocr_real.py::test_hybrid_pdf_uses_pypdf_for_text_page_and_ocr_for_image_page
+PASSED   tests/test_outputs.py::test_all_three_output_files_are_written_in_the_required_formats
+PASSED   tests/test_outputs.py::test_draft_csv_keeps_indic_text_intact
+PASSED   tests/test_outputs.py::test_every_draft_row_has_source_file_page_language_and_initial_status
+PASSED   tests/test_outputs.py::test_issues_csv_identifies_file_page_type_and_details
+PASSED   tests/test_outputs.py::test_summary_contains_counts_and_command
+PASSED   tests/test_outputs.py::test_unreadable_pages_and_language_gaps_land_in_issues_csv
+PASSED   tests/test_reproducibility.py::test_compare_detects_a_difference
+PASSED   tests/test_reproducibility.py::test_two_runs_in_separate_folders_give_identical_drafts
+PASSED   tests/test_selectable.py::test_discover_inputs_is_sorted_and_recursive
+PASSED   tests/test_selectable.py::test_page_numbers_are_one_based_physical_pages
+PASSED   tests/test_selectable.py::test_pages_json_round_trip_preserves_unicode
+PASSED   tests/test_selectable.py::test_physical_page_number_kept_when_only_page_two_needs_ocr
+PASSED   tests/test_selectable.py::test_selectable_english_pdf_uses_pypdf_with_all_seven_fields
+PASSED   tests/test_selectable.py::test_selectable_hindi_and_gujarati_text_is_extracted_as_unicode
+PASSED   tests/test_setup.py::test_language_pack_file_in_local_tessdata[eng]
+SKIPPED  tests/test_setup.py::test_language_pack_file_in_local_tessdata[hin]  -- hin.traineddata not in /home/claude/eduos-ocr/tessdata (run scripts/download_tessdata.py)
+SKIPPED  tests/test_setup.py::test_language_pack_file_in_local_tessdata[guj]  -- guj.traineddata not in /home/claude/eduos-ocr/tessdata (run scripts/download_tessdata.py)
+FAILED   tests/test_setup.py::test_requirements_txt_pins_all_five_libraries_exactly
+SKIPPED  tests/test_setup.py::test_tesserocr_loads_eng_hin_guj  -- tesserocr is not installed in this environment
+
+==================== FAILURE: tests/test_setup.py::test_requirements_txt_pins_all_five_libraries_exactly
+Traceback (most recent call last):
+  File "/home/claude/eduos-ocr/scripts/run_tests_without_pytest.py", line 91, in main
+    fn(**kwargs)
+  File "/home/claude/eduos-ocr/tests/test_setup.py", line 18, in test_requirements_txt_pins_all_five_libraries_exactly
+    assert not unpinned, (f"not pinned with '==': {unpinned}. Run "
+           ^^^^^^^^^^^^
+AssertionError: not pinned with '==': ['tesserocr', 'pytest']. Run `python scripts/freeze_requirements.py` after installing the libraries
+
+
+47 passed, 1 failed, 5 skipped in 32.0s

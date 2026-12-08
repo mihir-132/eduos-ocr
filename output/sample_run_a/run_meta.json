@@ -1,0 +1,34 @@
+{
+  "command": "python -m eduos_ocr run --input tests/fixtures/sample_inputs --output output/sample_run_a --input-label 'SAMPLE FIXTURES (authored for testing; NOT the instructor evaluation set)'",
+  "elapsed_seconds": 3.23,
+  "ocr_engine": "tesseract-cli",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+  "libraries": {
+    "pypdf": "6.17.0",
+    "pypdfium2": "5.14.0",
+    "Pillow": "13.0.0.post1",
+    "tesserocr": "not installed",
+    "pytest": "not installed"
+  },
+  "language_pack_sha256": {
+    "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "hin": "missing",
+    "guj": "missing"
+  },
+  "settings": {
+    "tessdata_dir": "tessdata",
+    "ocr_backend": "auto",
+    "tesseract_cmd": "tesseract",
+    "ocr_mode": "auto",
+    "dpi": 300,
+    "psm": 3,
+    "min_text_chars": 20,
+    "garbled_char_ratio": 0.1,
+    "min_script_ratio": 0.5,
+    "low_confidence": 60.0,
+    "unreadable_confidence": 30.0,
+    "max_answer_chars": 600,
+    "csv_encoding": "utf-8-sig"
+  }
+}
