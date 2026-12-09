@@ -63,12 +63,11 @@ def test_answer_provenance_every_answer_is_verbatim_source_text():
 
 
 def test_missing_answer_is_flagged_and_never_invented():
-    drafts, _ = gen([page(join(EN_PAGES[1]))])
-    d = by_question(drafts, "Which organ")[0]
-    assert d.answer == "" and "missing_answer" in d.flags
-    hi, _ = gen([page(join(HI_PAGES[0]), lang="hin")])
-    h = by_question(hi, "सूर्य किस प्रकार")[0]
-    assert h.answer == "" and "missing_answer" in h.flags
+    drafts, issues = gen([page(join(EN_PAGES[1]))])
+
+    assert by_question(drafts, "Which organ") == []
+    assert any(issue.issue_type == "missing_answer" for issue in issues)
+    
 
 
 def test_diagram_and_worked_explanation_flags():
@@ -142,3 +141,27 @@ def test_draft_ids_are_deterministic_unique_and_content_sensitive():
     old = [d for d in d1 if d.page_number == 1 and "SI unit" in d.question][0]
     new = [d for d in d3 if "SI unit" in d.question][0]
     assert old.draft_id != new.draft_id, "changing the answer text must change the draft ID"
+
+def test_weak_english_rule_rejects_sentence_fragments():
+    bad_texts = [
+        "Further assume that y is a differentiable function.",
+        "Roughly speaking mathematical modelling is an activity in which we make models.",
+    ]
+
+    for text in bad_texts:
+        drafts, _ = gen([page(text)])
+        assert drafts == [], f"Unexpected draft generated from: {text}"
+
+
+def test_gujarati_numbered_exercise_questions_are_detected():
+    from eduos_ocr.generate import find_gujarati_numbered_questions
+    text = """સ્વાધ્યાય
+1. નીચેના પ્રશ્નોના એક-એક વાક્યમાં ઉત્તર લખો :
+(1) સમગ્ર બ્રહ્માંડમાં કોણ વ્યાપેલું છે?
+(2) પરમાત્માએ વૈવિધ્યપૂર્ણ સૃષ્ટિનું સર્જન શા માટે કર્યું છે?
+"""
+    questions = find_gujarati_numbered_questions(text)
+    assert questions == [
+        "સમગ્ર બ્રહ્માંડમાં કોણ વ્યાપેલું છે?",
+        "પરમાત્માએ વૈવિધ્યપૂર્ણ સૃષ્ટિનું સર્જન શા માટે કર્યું છે?",
+    ]

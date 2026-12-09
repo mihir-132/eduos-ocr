@@ -4,3 +4,7 @@ __pycache__/
 .pytest_cache/
 # Language packs are large; fetch them with scripts/download_tessdata.py (MANIFEST.json is tracked).
 tessdata/*.traineddata
+ 
+# Local evaluation PDFs and one-time repair helper 
+input_pdfs/ 
+repair_generate.py

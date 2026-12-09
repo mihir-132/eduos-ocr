@@ -15,7 +15,7 @@ TEXT_FAIL_TYPES = {"unreadable_page", "ocr_unavailable", "ocr_failed", "language
                    "garbled_text", "blank_text"}
 
 
-_TERMINAL = tuple(".।!?:;,")
+_TERMINAL = tuple(".à¥¤!?:;,")
 
 
 def _is_heading_line(line: str) -> bool:
@@ -55,7 +55,7 @@ def flat(text: str) -> str:
 
 def _norm_key(text: str) -> str:
     text = re.sub(r"\s+", " ", text.casefold()).strip()
-    return text.strip(" .।?!:;,-\u2013")
+    return text.strip(" .à¥¤?!:;,-\u2013")
 
 
 def _make_id(filename: str, sha: str, page: int, ordinal: int, rule_id: str, q: str, a: str) -> str:
@@ -151,34 +151,55 @@ def _pair(question, answer, rule, flags, excerpt, max_answer):
 # ----------------------------------------------------------------------------- definitions
 def find_definitions(text: str, lang: str, spans: list[tuple[int, int]]):
     work = list(text)
-    for s, e in spans:                       # blank out text already used by a Q&A pair
+    for s, e in spans:
         for k in range(s, min(e, len(work))):
             work[k] = R.SENT
+
     text = "".join(work)
     rules = R.rules_for(lang)
     found = []
-    for sentence in re.split(r"(?<=[.।!?])\s+|" + R.SENT, text):
+
+    for sentence in re.split(r"(?<=[.à¥¤!?])\s+|" + R.SENT, text):
         sentence = sentence.strip()
         if len(sentence) < 8 or sentence.endswith("?"):
             continue
+
         for rule in rules:
             m = rule.regex.match(sentence)
             if not m:
                 continue
+
             term = R.clean_term(m.group("term"))
             if not term or len(term.split()) > R.MAX_TERM_WORDS or term.isdigit():
                 continue
+
             if rule.weak and R.WEAK_TERM_BLOCK.match(term):
                 continue
+
+            if rule.rule_id == "en_is_a_weak":
+                bad_starters = (
+                    "assume", "further assume", "roughly speaking",
+                    "let", "suppose", "consider", "therefore",
+                )
+                if term.lower().startswith(bad_starters):
+                    continue
+
             answer = sentence if rule.answer_group == "sentence" else m.group("ans").strip()
             question = rule.template.format(term=term)
             flags = ["weak_pattern"] if rule.weak else []
             flags += _content_flags(question, answer)
-            found.append({"question": question, "answer": answer, "rule": rule.rule_id,
-                          "flags": flags, "excerpt": sentence[:400], "type": "definition"})
-            break
-    return found
 
+            found.append({
+                "question": question,
+                "answer": answer,
+                "rule": rule.rule_id,
+                "flags": flags,
+                "excerpt": sentence[:400],
+                "type": "definition",
+            })
+            break
+
+    return found
 
 # ----------------------------------------------------------------------------- layout checks
 def layout_notes(raw_text: str, flat_text: str, n_drafts: int, has_q_marker: bool) -> list[str]:
@@ -194,7 +215,18 @@ def layout_notes(raw_text: str, flat_text: str, n_drafts: int, has_q_marker: boo
         notes.append("question-like text found but no explicit Q&A pair or definition was recognised")
     return notes
 
+def find_gujarati_numbered_questions(text: str) -> list[str]:
+    """Detect numbered Gujarati questions without assuming answers."""
+    pattern = re.compile(
+        r"(?m)^\s*\(?\d{1,2}\)?[.)]?\s*"
+        r"([^\n\u2029]{8,}?\?)"
+    )
 
+    return [
+        match.group(1).strip()
+        for match in pattern.finditer(text)
+        if re.search(r"[\u0A80-\u0AFF]", match.group(1))
+    ]
 # ----------------------------------------------------------------------------- main entry
 def generate_drafts(pages: list[dict], settings: Settings) -> tuple[list[Draft], list[Issue]]:
     drafts: list[Draft] = []
@@ -212,6 +244,19 @@ def generate_drafts(pages: list[dict], settings: Settings) -> tuple[list[Draft],
         flat_text = flat(text)
         pairs, spans, notes = find_qa(text, lang, settings.max_answer_chars)
         items = pairs + find_definitions(text, lang, spans)
+        if lang == "guj":
+            numbered_questions = find_gujarati_numbered_questions(text)
+
+            for question in numbered_questions:
+                if not any(
+                    question in item["question"] or item["question"] in question
+                    for item in items
+                ):
+                    issues.append(Issue(
+                        "generation", name, sha, number,
+                        "missing_answer", WARNING,
+                        f"numbered Gujarati exercise question needs manual answer: {question}"
+                    ))
         q_re, _ = R.marker_regexes(lang)
         layout = layout_notes(page["text"], flat_text, len(items), bool(q_re.search(text)))
         for note in notes + layout:
@@ -221,12 +266,27 @@ def generate_drafts(pages: list[dict], settings: Settings) -> tuple[list[Draft],
             page_flags.append("low_confidence_ocr")
         if any("table-like" in n for n in layout):
             page_flags.append("unsupported_layout")
+
         for ordinal, item in enumerate(items):
             answer = item["answer"]
-            if answer and answer not in flat_text:   # provenance guard
-                issues.append(Issue("generation", name, sha, number, "answer_not_in_source", WARNING,
-                                    f"dropped draft: answer text not found verbatim on the page ({item['rule']})"))
+
+            if not answer.strip():
+                issues.append(Issue(
+                    "generation", name, sha, number,
+                    "missing_answer", WARNING,
+                    f"question draft excluded: answer missing ({item['rule']}); "
+                    f"question: {item['question']}"
+                ))
                 continue
+
+            if answer not in flat_text:
+                issues.append(Issue(
+                    "generation", name, sha, number,
+                    "answer_not_in_source", WARNING,
+                    f"dropped draft: answer text not found verbatim on the page ({item['rule']})"
+                ))
+                continue
+
             flags = list(dict.fromkeys(item["flags"] + page_flags))
             drafts.append(Draft(
                 draft_id=_make_id(name, sha, number, ordinal, item["rule"], item["question"], answer),

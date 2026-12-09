@@ -78,7 +78,7 @@ class TesserocrEngine(BaseEngine):
             self.check_languages(lang_spec)
             tdir = str(Path(self.settings.tessdata_dir).resolve())
             self._apis[lang_spec] = self._tesserocr.PyTessBaseAPI(
-                path=tdir, lang=lang_spec, psm=self._tesserocr.PSM(self.settings.psm))
+                path=tdir, lang=lang_spec, psm=self.settings.psm)
         return self._apis[lang_spec]
 
     def ocr(self, image: Image.Image, lang_spec: str) -> OcrResult:

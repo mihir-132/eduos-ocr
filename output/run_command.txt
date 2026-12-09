@@ -1,0 +1,1 @@
+python -m eduos_ocr run --input input_pdfs --output output

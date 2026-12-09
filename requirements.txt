@@ -1,11 +1,6 @@
-# Runtime libraries named by the instructor's brief.
-# pypdf, pypdfium2 and Pillow are pinned to the versions this build was actually run with.
-# tesserocr and pytest could NOT be installed in the build environment (no network), so they
-# are not pinned to a tested version yet. After you install them, run:
-#     python scripts/freeze_requirements.py
-# which rewrites this file with the exact installed versions of all five libraries.
+# Pinned by scripts/freeze_requirements.py from the environment that ran the tests.
 pypdf==6.17.0
 pypdfium2==5.14.0
-pillow==13.0.0.post1
-tesserocr>=2.7.0
-pytest>=8.0
+pillow==13.0.0
+tesserocr==2.13.0
+pytest==9.2.0

@@ -1,0 +1,47 @@
+[
+  {
+    "source_filename": "en/en_selectable.pdf",
+    "sha256": "36428c3008c62f5481affaad64cbdde37b1ee950eff69a658db8d4ba15ba0c7c",
+    "page_number": 1,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "text": "Chapter 3: Matter and Energy\nPhotosynthesis is defined as the process by which green plants prepare\nfood using sunlight, water and carbon dioxide.\nForce refers to a push or a pull acting on an object.\nQuestion: What is the SI unit of force?\nAnswer: The SI unit of force is the newton.\n",
+    "issues": []
+  },
+  {
+    "source_filename": "en/en_selectable.pdf",
+    "sha256": "36428c3008c62f5481affaad64cbdde37b1ee950eff69a658db8d4ba15ba0c7c",
+    "page_number": 2,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "text": "Exercise 3.1\nQ1. Name the gas released during photosynthesis. Ans: Oxygen is released during\nphotosynthesis.\nQ2. Draw a labelled diagram of a plant cell. Ans: A plant cell has a cell wall,\na cell membrane, a nucleus and chloroplasts.\nQ3. Derive the equation v = u + at. Ans: Starting from a = (v - u)/t we get v = u + at.\nQ4: Which organ pumps blood in the human body?\n",
+    "issues": []
+  },
+  {
+    "source_filename": "en/en_selectable.pdf",
+    "sha256": "36428c3008c62f5481affaad64cbdde37b1ee950eff69a658db8d4ba15ba0c7c",
+    "page_number": 3,
+    "language": "eng",
+    "extraction_method": "pypdf",
+    "text": "Revision\nQuestion: What is the SI unit of force?\nAnswer: The SI unit of force is the newton.\nMetal | Symbol | Valency\nSodium | Na | 1\nCalcium | Ca | 2\nAluminium | Al | 3\n",
+    "issues": []
+  },
+  {
+    "source_filename": "gu/gu_selectable.pdf",
+    "sha256": "82320c6a5f997d9b1b3e8c9439c916f1bb83dea909569851e78111de02489217",
+    "page_number": 1,
+    "language": "guj",
+    "extraction_method": "pypdf",
+    "text": "પ્રકરણ 2: બળ અને ગતિ\nપ્રકાશસંશ્લેષણ એટલે લીલા છોડ સૂર્યપ્રકાશની હાજરીમાં પોતાનો ખોરાક\nબનાવવાની પ્રક્રિયા.\nજે બળને કારણે વસ્તુઓ પૃથ્વી તરફ પડે છે, તેને ગુરુત્વાકર્ષણ કહેવાય છે.\nપ્રશ્ન: ભારતની રાજધાની કઈ છે?\nજવાબ: ભારતની રાજધાની નવી દિલ્હી છે.\n",
+    "issues": []
+  },
+  {
+    "source_filename": "hi/hi_selectable.pdf",
+    "sha256": "2d7fb818c29916dee49650ab4fbfed531e65915770e8ae0445875886b9ad4853",
+    "page_number": 1,
+    "language": "hin",
+    "extraction_method": "pypdf",
+    "text": "अध्याय 2: बल और गति\nप्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे सूर्य के प्रकाश की\nउपस्थिति में अपना भोजन बनाते हैं।\nजिस बल के कारण वस्तुएँ पृथ्वी की ओर गिरती हैं, उसे गुरुत्वाकर्षण कहते हैं।\nप्रश्न: भारत की राजधानी क्या है?\nउत्तर: भारत की राजधानी नई दिल्ली है।\nप्रश्न: सूर्य किस प्रकार का तारा है?\n",
+    "issues": []
+  }
+]

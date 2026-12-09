@@ -1,0 +1,1 @@
+python -m eduos_ocr run --input 'tests\fixtures\sample_inputs' --output 'output\windows_test'

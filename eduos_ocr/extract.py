@@ -94,6 +94,13 @@ def _finalize_page(ctx, name, sha, number, lang, text, method, issues, image_loa
                                 f"{reason}; OCR disabled (ocr_mode=never)"))
     if need_ocr:
         if ctx.engine is None:
+            spec = _ocr_langs(lang, lambda l: (Path(ctx.s.tessdata_dir) / f"{l}.traineddata").is_file())
+            missing = [l for l in spec.split("+") if not (Path(ctx.s.tessdata_dir) / f"{l}.traineddata").is_file()]
+
+            if missing:
+                out_issues.append(Issue("extraction", name, sha, number, "language_pack_missing",
+                                        ERROR, f"Missing traineddata for {', '.join(missing)} in '{ctx.s.tessdata_dir}'"))
+
             out_issues.append(Issue("extraction", name, sha, number, "ocr_unavailable", ERROR,
                                     f"{status} selectable text ({reason}) but no OCR engine is available"))
         else:
