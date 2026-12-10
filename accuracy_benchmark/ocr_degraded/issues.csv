@@ -1,0 +1,20 @@
+﻿stage,source_filename,sha256,page_number,issue_type,severity,details,status
+extraction,english_blurred.png,7a2d47cea7f80b813a25529a8bb2a92cfd271209a7d5de90972c5e27685bc3d3,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [eng],Info
+extraction,english_degraded.png,99948151ae92fa93b0d1cf5191c72c1bbc16384c46e304b2eaefc85fc1d233fc,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [eng],Info
+extraction,english_low_contrast.png,6560de215dc47068c46f71c17ba6fb0d111e4781dd1a58202d273e1dd1934ec9,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [eng],Info
+extraction,english_low_resolution.png,ed584d760a9cb356a8588d04d145fe56775e7b25b5a80c45fb2498aa5fec68a3,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [eng],Info
+extraction,gujarati_blurred.png,554fe6452b46b78451fadd2f9843b70f8f3158a2f54a618d8c7d5c1f4e00cad2,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [guj],Info
+extraction,gujarati_degraded.png,34fd4d740802d5534baa35e5e6cd1107c30700fce67d685884e10fb53b8ee5c5,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [guj],Info
+extraction,gujarati_low_contrast.png,9fb2675bbc36cd6967f94470a789a14fba72e12387ef0fe8d7c13f912adbeace,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [guj],Info
+extraction,gujarati_low_resolution.png,e11753706f1b1d9a4779ff92205a892bde4cc082ce1e431a8bc9c21f52314700,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [guj],Info
+extraction,hindi_blurred.png,fd449cb60546835563d9f563843cf1fad3b66bf840cda02562344ce03bc27618,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [hin],Info
+extraction,hindi_degraded.png,d0a6208d0bab4d811b3491ebbb91f2f61557d1bf50e5e25d25bd30ee9fe11264,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [hin],Info
+extraction,hindi_low_contrast.png,cb0649c60cf9daab8bb328a181141747acbe62587c452f664092998ad4fbf65d,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [hin],Info
+extraction,hindi_low_resolution.png,26e6b59e47c04bde8e51c586465f637d4646f682a9f3e12f5da85981492e9af8,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [hin],Info
+generation,hindi_blurred.png,fd449cb60546835563d9f563843cf1fad3b66bf840cda02562344ce03bc27618,1,unsupported_layout,warning,answer marker without a recognisable question,Open
+generation,hindi_degraded.png,d0a6208d0bab4d811b3491ebbb91f2f61557d1bf50e5e25d25bd30ee9fe11264,1,unsupported_layout,warning,answer marker without a recognisable question,Open
+generation,hindi_low_contrast.png,cb0649c60cf9daab8bb328a181141747acbe62587c452f664092998ad4fbf65d,1,unsupported_layout,warning,answer marker without a recognisable question,Open
+generation,hindi_low_resolution.png,26e6b59e47c04bde8e51c586465f637d4646f682a9f3e12f5da85981492e9af8,1,unsupported_layout,warning,answer marker without a recognisable question,Open
+run,(input set),,0,language_format_gap,warning,no selectable English (eng) pages in the input set,Open
+run,(input set),,0,language_format_gap,warning,no selectable Hindi (hin) pages in the input set,Open
+run,(input set),,0,language_format_gap,warning,no selectable Gujarati (guj) pages in the input set,Open

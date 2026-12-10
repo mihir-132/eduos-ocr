@@ -1,0 +1,16 @@
+condition,language,CER_percent,WER_percent
+clean,eng,0.0,0.0
+low_resolution,eng,0.0,0.0
+blurred,eng,0.0,0.0
+low_contrast,eng,0.0,0.0
+combined_degradation,eng,0.0,0.0
+clean,hin,6.9,25.86
+low_resolution,hin,7.59,29.31
+blurred,hin,7.59,29.31
+low_contrast,hin,6.9,25.86
+combined_degradation,hin,7.59,29.31
+clean,guj,3.52,15.69
+low_resolution,guj,2.82,11.76
+blurred,guj,2.82,11.76
+low_contrast,guj,3.52,15.69
+combined_degradation,guj,2.82,11.76

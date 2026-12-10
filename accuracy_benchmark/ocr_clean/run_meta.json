@@ -1,0 +1,34 @@
+{
+  "command": "python -m eduos_ocr run --input 'accuracy_benchmark\\generated' --output 'accuracy_benchmark\\ocr_clean'",
+  "elapsed_seconds": 4.07,
+  "ocr_engine": "tesserocr",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "libraries": {
+    "pypdf": "6.17.0",
+    "pypdfium2": "5.14.0",
+    "Pillow": "13.0.0",
+    "tesserocr": "2.13.0",
+    "pytest": "9.2.0"
+  },
+  "language_pack_sha256": {
+    "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "hin": "bd2e65a2184af08a167b0be2439e91fa5edbc4394399ca2f692b843ae26e78d6",
+    "guj": "8cbb1d139b63434b9e1154a3b51930a74ec1c9a6251b95d86d74d7f1cd706ed6"
+  },
+  "settings": {
+    "tessdata_dir": "tessdata",
+    "ocr_backend": "auto",
+    "tesseract_cmd": "tesseract",
+    "ocr_mode": "auto",
+    "dpi": 300,
+    "psm": 3,
+    "min_text_chars": 20,
+    "garbled_char_ratio": 0.1,
+    "min_script_ratio": 0.5,
+    "low_confidence": 60.0,
+    "unreadable_confidence": 30.0,
+    "max_answer_chars": 600,
+    "csv_encoding": "utf-8-sig"
+  }
+}

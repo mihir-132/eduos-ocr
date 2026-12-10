@@ -1,0 +1,574 @@
+{
+  "input_label": "unlabelled input set",
+  "input_files": [
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "sha256": "142de83c06b3660a3e06d46b03fdebce7e61e972fe172477a399ad9de62d92dc",
+      "pages": 168,
+      "languages": [
+        "eng",
+        "guj",
+        "unknown"
+      ],
+      "methods": {
+        "ocr_tesserocr": 168
+      }
+    },
+    {
+      "source_filename": "lech202.pdf",
+      "sha256": "e7aedb4059f435db596bd76015684fa1186be8d6bee4ee4a6c3f2e81f58585be",
+      "pages": 34,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "pypdf": 34
+      }
+    },
+    {
+      "source_filename": "lech205.pdf",
+      "sha256": "a6e215335dff95dfc4023bfbf1a994cbca7b35890ab75952a6cc1c390ba9c072",
+      "pages": 22,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "pypdf": 22
+      }
+    }
+  ],
+  "pages_by_language": {
+    "eng": 69,
+    "guj": 151,
+    "unknown": 4
+  },
+  "pages_by_method": {
+    "ocr_tesserocr": 168,
+    "pypdf": 56
+  },
+  "drafts_by_language": {
+    "eng": 44,
+    "guj": 25
+  },
+  "drafts_total": 69,
+  "drafts_flagged": 30,
+  "flag_counts": {
+    "same_question_different_answer": 4,
+    "unsupported_layout": 1,
+    "weak_pattern": 27
+  },
+  "unresolved_issues": [
+    {
+      "source_filename": "(input set)",
+      "page_number": 0,
+      "issue_type": "language_coverage_gap",
+      "severity": "warning",
+      "details": "no pages in Hindi (hin) were found in the input set"
+    },
+    {
+      "source_filename": "(input set)",
+      "page_number": 0,
+      "issue_type": "language_format_gap",
+      "severity": "warning",
+      "details": "no selectable Gujarati (guj) pages in the input set"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 1,
+      "issue_type": "low_confidence_ocr",
+      "severity": "warning",
+      "details": "mean OCR confidence 54.0 below 60"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 8,
+      "issue_type": "language_undetermined",
+      "severity": "warning",
+      "details": "language was not given, not in the path, and could not be detected"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 8,
+      "issue_type": "unreadable_page",
+      "severity": "error",
+      "details": "OCR confidence -1.0 (threshold 30); page text could not be read reliably"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 11,
+      "issue_type": "missing_answer",
+      "severity": "warning",
+      "details": "question draft excluded: answer missing (qa_marker); question: Contractor, Professor, Department of Chemistry, Indian Institute of"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 17,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 18,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 19,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 23,
+      "issue_type": "low_confidence_ocr",
+      "severity": "warning",
+      "details": "mean OCR confidence 37.0 below 60"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 28,
+      "issue_type": "missing_answer",
+      "severity": "warning",
+      "details": "question draft excluded: answer missing (qa_marker); question: N=O R-NO, તાઈટ્રોઆલ્કેન"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 30,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 37,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 40,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 41,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 43,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 43,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 44,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 47,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 48,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 49,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 52,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 56,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 58,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 59,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 59,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 64,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 69,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 71,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 73,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 76,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 79,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 80,
+      "issue_type": "missing_answer",
+      "severity": "warning",
+      "details": "question draft excluded: answer missing (qa_marker); question: 3(1)માંના આલ્કોહોલ સમઘટકોને પ્રાથમિક, (elas અને તૃતીયક આલ્કોહોલ સંયોજનોમાં વર્ગીકૃત કરો."
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 81,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 83,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "answer marker without a recognisable question"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 83,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 87,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 89,
+      "issue_type": "missing_answer",
+      "severity": "warning",
+      "details": "numbered Gujarati exercise question needs manual answer: 1.2 કા્બોનિલ સમૂહનું બંધારણ કાર્બોનિલ કાર્બન પરમાણુ sp?"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 89,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 92,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 94,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 99,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 112,
+      "issue_type": "missing_answer",
+      "severity": "warning",
+      "details": "question draft excluded: answer missing (qa_marker); question: 8 અડીંયા દર્શાવેલી દરેક જોડીમાં તમે ક્યાં એસિડની વધુ પ્રબળ એસિડ તરીકે અપેક્ષા રાખો છો ? (i) CH,CO,H અથવા CH,FCO,H (ii) CH,FCO,H અથવા CH,CICO,H"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 114,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 114,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 115,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "answer marker without a recognisable question"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 122,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 123,
+      "issue_type": "missing_answer",
+      "severity": "warning",
+      "details": "question draft excluded: answer missing (qa_marker); question: 3 તમે કેવી રીતે પરિવર્તિત કરશો ? (i) બેન્ઝિનને WAH (ii) બેન્ઝિનને ૫.]૫-ડાયમિથાઇલ એનિલિનમાં"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 128,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 128,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 130,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 135,
+      "issue_type": "missing_answer",
+      "severity": "warning",
+      "details": "question draft excluded: answer missing (qa_marker); question: 9 પરિવર્તિત કરો :"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 138,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 139,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 141,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "table-like layout detected; rows are not turned into questions"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 142,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 148,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 156,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 159,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 160,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 164,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 165,
+      "issue_type": "language_undetermined",
+      "severity": "warning",
+      "details": "language was not given, not in the path, and could not be detected"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 166,
+      "issue_type": "language_undetermined",
+      "severity": "warning",
+      "details": "language was not given, not in the path, and could not be detected"
+    },
+    {
+      "source_filename": "Std-12_Chemistry Part-2_Gujarati Medium.pdf",
+      "page_number": 168,
+      "issue_type": "language_undetermined",
+      "severity": "warning",
+      "details": "language was not given, not in the path, and could not be detected"
+    },
+    {
+      "source_filename": "lech202.pdf",
+      "page_number": 9,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "lech202.pdf",
+      "page_number": 12,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "lech202.pdf",
+      "page_number": 20,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "lech202.pdf",
+      "page_number": 21,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    },
+    {
+      "source_filename": "lech202.pdf",
+      "page_number": 30,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "lech202.pdf",
+      "page_number": 31,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "lech202.pdf",
+      "page_number": 32,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "lech205.pdf",
+      "page_number": 10,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "lech205.pdf",
+      "page_number": 18,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "multiple-choice option layout detected; options are not parsed"
+    }
+  ],
+  "input_file_count": 3
+}

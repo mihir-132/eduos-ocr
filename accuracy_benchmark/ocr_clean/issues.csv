@@ -1,0 +1,14 @@
+﻿stage,source_filename,sha256,page_number,issue_type,severity,details,status
+extraction,english_clean.pdf,0fb359c112660a45591a365c89079f510c8b4f0d4c1784ed3ed6b52a744f4882,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [eng],Info
+extraction,english_clean.png,cf44b3bc1ba0ad4adbc1302d3661d15c2c08606a6f36787d333edc3009235f5a,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [eng],Info
+extraction,gujarati_clean.pdf,5a0b7f2d7a57f6a847d99e1db399ad1ac100640ac86d9104aba47ad8196862e2,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [guj],Info
+extraction,gujarati_clean.png,316a7421b3b55a4c64299181621d17ea26b52b5da58e7690f72b68b1b6918e59,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [guj],Info
+extraction,hindi_clean.pdf,729effc3e84b9a4b3534633d99d317bbce4629abb1d8798fefe31f5353a039cc,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [hin],Info
+extraction,hindi_clean.png,0533b29e98c4a1e36739b43fca8d615b3ebd9323ec558f6f385d2d5f4bf71da2,1,ocr_fallback,info,selectable text was blank (no text extracted); used ocr_tesserocr [hin],Info
+generation,hindi_clean.pdf,729effc3e84b9a4b3534633d99d317bbce4629abb1d8798fefe31f5353a039cc,1,unsupported_layout,warning,answer marker without a recognisable question,Open
+generation,hindi_clean.pdf,729effc3e84b9a4b3534633d99d317bbce4629abb1d8798fefe31f5353a039cc,1,unsupported_layout,warning,answer marker without a recognisable question,Open
+generation,hindi_clean.pdf,729effc3e84b9a4b3534633d99d317bbce4629abb1d8798fefe31f5353a039cc,1,unsupported_layout,warning,question-like text found but no explicit Q&A pair or definition was recognised,Open
+generation,hindi_clean.png,0533b29e98c4a1e36739b43fca8d615b3ebd9323ec558f6f385d2d5f4bf71da2,1,unsupported_layout,warning,answer marker without a recognisable question,Open
+run,(input set),,0,language_format_gap,warning,no selectable English (eng) pages in the input set,Open
+run,(input set),,0,language_format_gap,warning,no selectable Hindi (hin) pages in the input set,Open
+run,(input set),,0,language_format_gap,warning,no selectable Gujarati (guj) pages in the input set,Open

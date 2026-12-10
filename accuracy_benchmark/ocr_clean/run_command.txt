@@ -1,0 +1,1 @@
+python -m eduos_ocr run --input 'accuracy_benchmark\generated' --output 'accuracy_benchmark\ocr_clean'

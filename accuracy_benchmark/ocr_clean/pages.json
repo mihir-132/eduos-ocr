@@ -1,0 +1,92 @@
+[
+  {
+    "source_filename": "english_clean.pdf",
+    "sha256": "0fb359c112660a45591a365c89079f510c8b4f0d4c1784ed3ed6b52a744f4882",
+    "page_number": 1,
+    "language": "eng",
+    "extraction_method": "ocr_tesserocr",
+    "text": "Chapter 3: Matter and Energy\n\nPhotosynthesis is defined as the process by which green plants prepare\nfood using sunlight, water and carbon dioxide.\n\nForce refers to a push or a pull acting on an object.\n\nQuestion: What is the SI unit of force?\n\nAnswer: The SI unit of force is the newton.",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesserocr [eng]"
+      }
+    ]
+  },
+  {
+    "source_filename": "english_clean.png",
+    "sha256": "cf44b3bc1ba0ad4adbc1302d3661d15c2c08606a6f36787d333edc3009235f5a",
+    "page_number": 1,
+    "language": "eng",
+    "extraction_method": "ocr_tesserocr",
+    "text": "Chapter 3: Matter and Energy\n\nPhotosynthesis is defined as the process by which green plants prepare\nfood using sunlight, water and carbon dioxide.\n\nForce refers to a push or a pull acting on an object.\n\nQuestion: What is the SI unit of force?\n\nAnswer: The SI unit of force is the newton.",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesserocr [eng]"
+      }
+    ]
+  },
+  {
+    "source_filename": "gujarati_clean.pdf",
+    "sha256": "5a0b7f2d7a57f6a847d99e1db399ad1ac100640ac86d9104aba47ad8196862e2",
+    "page_number": 1,
+    "language": "guj",
+    "extraction_method": "ocr_tesserocr",
+    "text": "પ્રકરણ ર: બળ અને ઊર્‌જા\nબળ એટલે કોઈ વસતુ પર લાગતું ધક્કો અથવા ખેંચાણ.\nઊર્‌જા એટલે કાર્‌ય કરવાની ક્ષમતા.\n\nપ્રશ્‌ન: બળનો ડા એકમ કયો છે?\nજવાબ: બળનો ડા એકમ ન્યૂટન છે.\n\nપ્રશ્ન: છોડ પોતાનો ખોરાક કેવી રીતે બનાવે છે?\nજવાબ: છોડ સૂર્યપ્રકાશ, પાણી અને કાર્બન ડાયોક્સાઇડની મદદથી પોતાનો ખોરાક\nબનાવે છે.",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesserocr [guj]"
+      }
+    ]
+  },
+  {
+    "source_filename": "gujarati_clean.png",
+    "sha256": "316a7421b3b55a4c64299181621d17ea26b52b5da58e7690f72b68b1b6918e59",
+    "page_number": 1,
+    "language": "guj",
+    "extraction_method": "ocr_tesserocr",
+    "text": "પ્રકરણ ર: બળ અને ઊર્‌જા\nબળ એટલે કોઈ વસતુ પર લાગતું ધક્કો અથવા ખેંચાણ.\nઊર્‌જા એટલે કાર્ય કરવાની ક્ષમતા.\n\nપ્રશૂન: બળનો ડા એકમ કયો છે?\nજવાબ: બળનો ડા એકમ ન્યૂટન છે.\n\nપ્રશ્ન: છોડ પોતાનો ખોરાક કેવી રીતે બનાવે છે?\n\nજવાબ: છોડ સૂર્યપ્રકાશ, પાણી અને કાર્‌બન ડાયોક્સાઇડની મદદથી પોતાનો ખોરાક\nબનાવે છે.",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesserocr [guj]"
+      }
+    ]
+  },
+  {
+    "source_filename": "hindi_clean.pdf",
+    "sha256": "729effc3e84b9a4b3534633d99d317bbce4629abb1d8798fefe31f5353a039cc",
+    "page_number": 1,
+    "language": "hin",
+    "extraction_method": "ocr_tesserocr",
+    "text": "अधूयाय २: बल और ऊरजा\nबल कसि वसतु पर लगने वाला धकका या खचिव है।\nऊरजा कार्य करने की कषमता है।\n\nप्रशन: बल की 5। इकाई कया है?\nउत्तर: बल की 5। इकाई नयूटन है।\n\nप्रशन: पौधे अपना भोजन केसे बनाते हैं?\n\nउत्तर: पौधे सूरय के प्रकाश, पानी और कार्‌बन डाइऑकसाइड की सहायता से अपना भोजन\nबनाते हैं।",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesserocr [hin]"
+      }
+    ]
+  },
+  {
+    "source_filename": "hindi_clean.png",
+    "sha256": "0533b29e98c4a1e36739b43fca8d615b3ebd9323ec558f6f385d2d5f4bf71da2",
+    "page_number": 1,
+    "language": "hin",
+    "extraction_method": "ocr_tesserocr",
+    "text": "अधूयाय २: बल और ऊर्जा\nबल कसि वसतु पर लगने वाला धकका या खचिव है।\nऊरजा कार्य करने की कषमता है।\n\nप्रशुन: बल की 5। इकाई कया है?\nउत्तर: बल की 5। इकाई नयूटन है।\n\nप्रशून: पौधे अपना भोजन कैसे बनाते हैं?\nउत्तर: पौधे सूर्य के प्रकाश, पानी और कार्‌बन डाइऑकसाइड की सहायता से अपना भोजन\n\nबनाते हैं।",
+    "issues": [
+      {
+        "type": "ocr_fallback",
+        "severity": "info",
+        "detail": "selectable text was blank (no text extracted); used ocr_tesserocr [hin]"
+      }
+    ]
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "input_label": "unlabelled input set",
+  "input_files": [
+    {
+      "source_filename": "english_clean.pdf",
+      "sha256": "0fb359c112660a45591a365c89079f510c8b4f0d4c1784ed3ed6b52a744f4882",
+      "pages": 1,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "ocr_tesserocr": 1
+      }
+    },
+    {
+      "source_filename": "english_clean.png",
+      "sha256": "cf44b3bc1ba0ad4adbc1302d3661d15c2c08606a6f36787d333edc3009235f5a",
+      "pages": 1,
+      "languages": [
+        "eng"
+      ],
+      "methods": {
+        "ocr_tesserocr": 1
+      }
+    },
+    {
+      "source_filename": "gujarati_clean.pdf",
+      "sha256": "5a0b7f2d7a57f6a847d99e1db399ad1ac100640ac86d9104aba47ad8196862e2",
+      "pages": 1,
+      "languages": [
+        "guj"
+      ],
+      "methods": {
+        "ocr_tesserocr": 1
+      }
+    },
+    {
+      "source_filename": "gujarati_clean.png",
+      "sha256": "316a7421b3b55a4c64299181621d17ea26b52b5da58e7690f72b68b1b6918e59",
+      "pages": 1,
+      "languages": [
+        "guj"
+      ],
+      "methods": {
+        "ocr_tesserocr": 1
+      }
+    },
+    {
+      "source_filename": "hindi_clean.pdf",
+      "sha256": "729effc3e84b9a4b3534633d99d317bbce4629abb1d8798fefe31f5353a039cc",
+      "pages": 1,
+      "languages": [
+        "hin"
+      ],
+      "methods": {
+        "ocr_tesserocr": 1
+      }
+    },
+    {
+      "source_filename": "hindi_clean.png",
+      "sha256": "0533b29e98c4a1e36739b43fca8d615b3ebd9323ec558f6f385d2d5f4bf71da2",
+      "pages": 1,
+      "languages": [
+        "hin"
+      ],
+      "methods": {
+        "ocr_tesserocr": 1
+      }
+    }
+  ],
+  "pages_by_language": {
+    "eng": 2,
+    "guj": 2,
+    "hin": 2
+  },
+  "pages_by_method": {
+    "ocr_tesserocr": 6
+  },
+  "drafts_by_language": {
+    "eng": 6,
+    "guj": 8,
+    "hin": 1
+  },
+  "drafts_total": 15,
+  "drafts_flagged": 9,
+  "flag_counts": {
+    "answer_truncated_at_paragraph": 1,
+    "duplicate": 4,
+    "same_question_different_answer": 4
+  },
+  "unresolved_issues": [
+    {
+      "source_filename": "(input set)",
+      "page_number": 0,
+      "issue_type": "language_format_gap",
+      "severity": "warning",
+      "details": "no selectable English (eng) pages in the input set"
+    },
+    {
+      "source_filename": "(input set)",
+      "page_number": 0,
+      "issue_type": "language_format_gap",
+      "severity": "warning",
+      "details": "no selectable Gujarati (guj) pages in the input set"
+    },
+    {
+      "source_filename": "(input set)",
+      "page_number": 0,
+      "issue_type": "language_format_gap",
+      "severity": "warning",
+      "details": "no selectable Hindi (hin) pages in the input set"
+    },
+    {
+      "source_filename": "hindi_clean.pdf",
+      "page_number": 1,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "answer marker without a recognisable question"
+    },
+    {
+      "source_filename": "hindi_clean.pdf",
+      "page_number": 1,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "answer marker without a recognisable question"
+    },
+    {
+      "source_filename": "hindi_clean.pdf",
+      "page_number": 1,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "question-like text found but no explicit Q&A pair or definition was recognised"
+    },
+    {
+      "source_filename": "hindi_clean.png",
+      "page_number": 1,
+      "issue_type": "unsupported_layout",
+      "severity": "warning",
+      "details": "answer marker without a recognisable question"
+    }
+  ],
+  "input_file_count": 6
+}

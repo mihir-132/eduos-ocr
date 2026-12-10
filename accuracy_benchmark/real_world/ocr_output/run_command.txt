@@ -1,0 +1,1 @@
+python -m eduos_ocr run --input 'accuracy_benchmark\real_world\inputs' --output 'accuracy_benchmark\real_world\ocr_output'
