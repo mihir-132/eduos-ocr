@@ -9,6 +9,7 @@ from .config import Settings
 from .models import INFO, WARNING, Draft, Issue
 from . import rules as R
 from .question_quality import assess_gujarati_candidate
+from .gujarati_generation import find_gujarati_reasons
 
 SKIP_ISSUE_TYPES = {"unreadable_page", "ocr_unavailable", "ocr_failed", "language_pack_missing",
                     "garbled_text", "blank_text", "pypdf_error"}
@@ -469,10 +470,27 @@ def generate_drafts(pages: list[dict], settings: Settings) -> tuple[list[Draft],
             continue
         text = normalize_page(page["text"])
         flat_text = flat(text)
+
         pairs, spans, notes = find_qa(text, lang, settings.max_answer_chars)
         items = pairs + find_definitions(text, lang, spans)
+
+        # Extend Gujarati generation beyond definitions.
+        if lang == "guj":
+            reason_items = find_gujarati_reasons(text, spans)
+
+            for item in reason_items:
+                if len(item["answer"]) <= settings.max_answer_chars:
+                    item["flags"] = list(dict.fromkeys(
+                        item["flags"] + _content_flags(
+                            item["question"],
+                            item["answer"],
+                        )
+                    ))
+                    items.append(item)
+
         if lang == "guj":
             numbered_questions = find_gujarati_numbered_questions(text)
+
 
             for question in numbered_questions:
                 if not any(

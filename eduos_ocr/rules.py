@@ -88,9 +88,15 @@ DEFINITION_RULES: list[DefRule] = [
             re.compile(r"^(?P<term>[^,।\s]+(?:\s+[^,।\s]+){0,3})\s+(?P<ans>एक\s+.+(?:है|हैं)\s*[।.]?)$"),
             "{term} क्या है?", "ans", weak=True),
     # ---- Gujarati
+
     DefRule("gu_etle", "guj",
-            re.compile(r"^(?P<term>[^,.:]{2,60}?)\s+એટલે\s+(?P<ans>.+)$"),
+            re.compile(
+                r"^(?P<term>[^,.:]{2,60}?)\s+એટલે"
+                r"(?!\s+કે(?![\u0A80-\u0AFF]))"
+                r"\s+(?P<ans>.+)$"
+            ),
             "{term} એટલે શું?", "ans"),
+
     DefRule("gu_tene_kahevay", "guj",
             re.compile(r"^(?P<pre>.+?),?\s+તેને\s+(?P<term>[^,.:]{2,50}?)\s+"
                        r"(?:કહેવાય\s+છે|કહે\s+છે|કહેવામાં\s+આવે\s+છે|કહેવાય)\s*[.]?$"),

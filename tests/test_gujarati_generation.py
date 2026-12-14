@@ -277,3 +277,112 @@ def test_gujarati_quality_validation_preserves_other_languages():
         issue.issue_type == "question_quality_rejected"
         for issue in issues
     )
+
+
+
+def test_gu_etle_preserves_genuine_definition():
+    from eduos_ocr.generate import find_definitions
+
+    text = (
+        "પ્રકાશસંશ્લેષણ એટલે લીલા છોડ પ્રકાશની "
+        "હાજરીમાં પોતાનો ખોરાક બનાવે છે."
+    )
+
+    items = find_definitions(text, "guj", [])
+
+    assert len(items) == 1
+    assert items[0]["rule"] == "gu_etle"
+    assert items[0]["question"] == (
+        "પ્રકાશસંશ્લેષણ એટલે શું?"
+    )
+    assert items[0]["answer"] == (
+        "લીલા છોડ પ્રકાશની હાજરીમાં "
+        "પોતાનો ખોરાક બનાવે છે."
+    )
+
+
+def test_gu_etle_rejects_fermentation_explanation():
+    from eduos_ocr.generate import find_definitions
+
+    text = (
+        "આથવણ અજારક પરિસ્થિતિ એટલે કે "
+        "હવાની ગેરહાજરીમાં થાય છે."
+    )
+
+    items = find_definitions(text, "guj", [])
+
+    assert not any(
+        item["rule"] == "gu_etle"
+        for item in items
+    )
+
+
+def test_gu_etle_rejects_electron_pair_explanation():
+    from eduos_ocr.generate import find_definitions
+
+    text = (
+        "ઈથર સંયોજનોમાં ચાર ઇલેક્ટ્રોનયુગ્મો "
+        "એટલે કે બે બંધકારક અને બે અબંધકારક "
+        "ઇલેક્ટ્રોનયુગ્મો હોય છે."
+    )
+
+    items = find_definitions(text, "guj", [])
+
+    assert not any(
+        item["rule"] == "gu_etle"
+        for item in items
+    )
+
+
+def test_gu_etle_rejects_context_dependent_explanation():
+    from eduos_ocr.generate import find_definitions
+
+    text = (
+        "આ પ્રાથમિક બંધારણમાં કોઈ પણ ફેરફાર "
+        "એટલે કે એમિનો એસિડના ક્રમમાં ફેરફાર "
+        "જુદું પ્રોટીન બનાવે છે."
+    )
+
+    items = find_definitions(text, "guj", [])
+
+    assert not any(
+        item["rule"] == "gu_etle"
+        for item in items
+    )
+
+
+def test_gu_etle_allows_alternative_definition_rule():
+    from eduos_ocr.generate import find_definitions
+
+    text = (
+        "પદાર્થનું દહન એટલે કે ઓક્સિજન સાથેની "
+        "પ્રક્રિયા થાય છે તેને ઓક્સિડેશન કહે છે."
+    )
+
+    items = find_definitions(text, "guj", [])
+
+    assert len(items) == 1
+    assert items[0]["rule"] == "gu_tene_kahevay"
+    assert items[0]["question"] == (
+        "ઓક્સિડેશન કોને કહેવાય?"
+    )
+    assert items[0]["answer"] == text
+
+
+def test_gu_etle_distinguishes_ke_from_longer_word():
+    from eduos_ocr.generate import find_definitions
+
+    text = (
+        "કેન્દ્રક એટલે કેન્દ્રમાં આવેલો ભાગ."
+    )
+
+    items = find_definitions(text, "guj", [])
+
+    assert len(items) == 1
+    assert items[0]["rule"] == "gu_etle"
+    assert items[0]["question"] == (
+        "કેન્દ્રક એટલે શું?"
+    )
+    assert items[0]["answer"] == (
+        "કેન્દ્રમાં આવેલો ભાગ."
+    )
