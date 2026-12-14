@@ -18,36 +18,95 @@ TEXT_FAIL_TYPES = {"unreadable_page", "ocr_unavailable", "ocr_failed", "language
 _TERMINAL = tuple(".à¥¤!?:;,")
 
 
-def _is_heading_line(line: str) -> bool:
-    """Short line with no closing punctuation: a heading, table row or list label.
+def _is_numbered_heading(line: str) -> bool:
+    """Recognise short numbered section headings."""
+    return bool(
+        len(line) <= 45
+        and re.match(r"^\d+[.)]\s+[A-Z]", line)
+        and not line.endswith(_TERMINAL)
+    )
 
-    Such lines are kept as their own block so a heading is never glued onto the next
-    sentence (which would put 'Chapter 3' into a term).
-    """
+
+def _is_figure_caption(line: str) -> bool:
+    """Recognise the beginning of a figure caption."""
+    return bool(
+        re.match(r"^(?:Fig\.?|Figure)\s*\d", line, re.I)
+    )
+
+
+def _is_heading_line(line: str) -> bool:
+    """Identify short headings while preserving wrapped prose."""
     line = line.strip()
-    return bool(line) and len(line) <= 45 and not line.endswith(_TERMINAL)
+
+    if not line:
+        return False
+
+    # Structural headings take priority over prose checks.
+    if _is_numbered_heading(line):
+        return True
+
+    if _is_figure_caption(line):
+        return True
+
+    if len(line) > 45 or line.endswith(_TERMINAL):
+        return False
+
+    # Preserve lowercase sentence continuations.
+    if re.match(r"^[a-z]", line):
+        return False
+
+    # Preserve lines containing ordinary sentence transitions.
+    if re.search(r"[.!?]\s+[A-Z]", line):
+        return False
+
+    return True
 
 
 def normalize_page(text: str) -> str:
-    """Collapse whitespace into one string; blank lines and heading-like lines become SENT."""
+    """Normalize wrapped prose while separating structural content."""
     out: list[str] = []
+
     for block in re.split(r"\n[ \t]*\n+", text.replace("\r\n", "\n")):
         cur: list[str] = []
+        in_caption = False
+
         for line in block.split("\n"):
             line = re.sub(r"\s+", " ", line).strip()
+
             if not line:
                 continue
+
+            # Keep figure captions separate from ordinary prose.
+            if _is_figure_caption(line):
+                if cur:
+                    out.append(" ".join(cur))
+                    cur = []
+
+                out.append(line)
+                in_caption = True
+                continue
+
+            # Short lowercase lines may continue a figure caption.
+            if in_caption:
+                if len(line) <= 45 and re.match(r"^[a-z]", line):
+                    out.append(line)
+                    continue
+
+                in_caption = False
+
             if _is_heading_line(line):
                 if cur:
                     out.append(" ".join(cur))
                     cur = []
+
                 out.append(line)
             else:
                 cur.append(line)
+
         if cur:
             out.append(" ".join(cur))
-    return R.SENT.join(out)
 
+    return R.SENT.join(out)
 
 def flat(text: str) -> str:
     return re.sub(r"\s+", " ", text.replace(R.SENT, " ")).strip()
@@ -151,6 +210,7 @@ def _pair(question, answer, rule, flags, excerpt, max_answer):
 # ----------------------------------------------------------------------------- definitions
 def find_definitions(text: str, lang: str, spans: list[tuple[int, int]]):
     work = list(text)
+
     for s, e in spans:
         for k in range(s, min(e, len(work))):
             work[k] = R.SENT
@@ -159,48 +219,198 @@ def find_definitions(text: str, lang: str, spans: list[tuple[int, int]]):
     rules = R.rules_for(lang)
     found = []
 
-    for sentence in re.split(r"(?<=[.à¥¤!?])\s+|" + R.SENT, text):
+    # English terms that are usually incomplete or too generic.
+    weak_english_terms = {
+        "example",
+        "examples",
+        "thing",
+        "things",
+        "something",
+        "someone",
+        "somebody",
+        "anything",
+        "everything",
+        "it",
+        "this",
+        "that",
+        "they",
+        "he",
+        "she",
+        "we",
+        "you",
+        "i",
+    }
+
+    # English words that should not appear at the end of a definition term.
+    incomplete_term_endings = {
+        "of",
+        "for",
+        "and",
+        "or",
+        "with",
+        "its",
+        "their",
+        "the",
+        "a",
+        "an",
+        "to",
+        "in",
+        "by",
+        "from",
+        "on",
+        "at",
+    }
+
+    # Answers that are too vague or merely repeat the concept name.
+    weak_answer_starters = (
+        "this is called",
+        "these are called",
+        "these compounds are called",
+        "it is called",
+        "they are called",
+        "this compound is called",
+        "this process is called",
+    )
+
+    for sentence in re.split(
+        r"(?<=[.\u0964!?])\s+|" + R.SENT,
+        text,
+    ):
         sentence = sentence.strip()
+
         if len(sentence) < 8 or sentence.endswith("?"):
             continue
 
         for rule in rules:
             m = rule.regex.match(sentence)
+
             if not m:
                 continue
 
             term = R.clean_term(m.group("term"))
-            if not term or len(term.split()) > R.MAX_TERM_WORDS or term.isdigit():
+
+            if not term:
                 continue
 
+            if len(term.split()) > R.MAX_TERM_WORDS:
+                continue
+
+            if term.isdigit():
+                continue
+
+            # Existing weak-term blocking.
             if rule.weak and R.WEAK_TERM_BLOCK.match(term):
                 continue
 
-            if rule.rule_id == "en_is_a_weak":
-                bad_starters = (
-                    "assume", "further assume", "roughly speaking",
-                    "let", "suppose", "consider", "therefore",
-                )
-                if term.lower().startswith(bad_starters):
+            # Reject incomplete English concept names.
+            if lang == "eng":
+                term_words = term.lower().split()
+
+                if term_words[-1] in incomplete_term_endings:
                     continue
 
-            answer = sentence if rule.answer_group == "sentence" else m.group("ans").strip()
+                normalized_term = term.lower().strip(" .?!,:;")
+
+                if normalized_term in weak_english_terms:
+                    continue
+
+                # Prevent weak patterns from treating examples or assumptions
+                # as definitions.
+                if rule.rule_id == "en_is_a_weak":
+                    bad_starters = (
+                        "assume",
+                        "further assume",
+                        "roughly speaking",
+                        "let",
+                        "suppose",
+                        "consider",
+                        "therefore",
+                    )
+
+                    if term.lower().startswith(bad_starters):
+                        continue
+
+            answer = (
+                sentence
+                if rule.answer_group == "sentence"
+                else m.group("ans").strip()
+            )
+
+            # For English definitions beginning with the term,
+            # keep the full source sentence as the answer.
+            if lang == "eng" and rule.rule_id == "en_is_a_weak":
+                if sentence.lower().startswith(term.lower()):
+                    answer = sentence.strip()
+
+            # Remove textbook enumeration labels such as:
+            # (i) Monosaccharides:
+            # (ii) Oligosaccharides:
+            # This preserves the definition wording after the label.
+            if lang == "eng":
+                answer = re.sub(
+                    r"^\s*\([ivxlcdm]+\)\s*[^:]{1,60}:\s*",
+                    "",
+                    answer,
+                    flags=re.I,
+                ).strip()
+
+            # Reject very short answers only when they appear incomplete.
+            if lang == "eng" and len(answer.split()) < 5:
+                if not answer.strip().endswith((".", "!", "?")):
+                    continue
+
+            # Reject incomplete English sentence fragments.
+            if lang == "eng" and rule.rule_id == "en_is_called":
+                if sentence and sentence[0].islower():
+                    continue
+            # Reject sentences that define multiple concepts together.
+            if lang == "eng" and rule.rule_id == "en_is_called":
+                multiple_definitions = re.search(
+                    r"\b(?:is|are)\s+(?:known\s+as|called)\s+\w+"
+                    r".{0,100}\band\b.{0,50}\b(?:is|are)\s+"
+                    r"(?:known\s+as|called)\s+\w+",
+                    answer,
+                    re.I,
+                )
+
+                if multiple_definitions:
+                    continue
+
+            # Reject answers that are only circular labels instead
+            # of explanations.
+            if lang == "eng":
+                answer_lower = answer.lower().strip()
+
+                if answer_lower.startswith(weak_answer_starters):
+                    continue
+
+                # Reject answers ending with incomplete definition wording.
+                if re.search(
+                    r"\b(?:is|are|was|were)\s+"
+                    r"(?:called|known as|defined as)\s*$",
+                    answer_lower,
+                ):
+                    continue
+
             question = rule.template.format(term=term)
+
             flags = ["weak_pattern"] if rule.weak else []
             flags += _content_flags(question, answer)
 
-            found.append({
-                "question": question,
-                "answer": answer,
-                "rule": rule.rule_id,
-                "flags": flags,
-                "excerpt": sentence[:400],
-                "type": "definition",
-            })
+            found.append(
+                {
+                    "question": question,
+                    "answer": answer,
+                    "rule": rule.rule_id,
+                    "flags": flags,
+                    "excerpt": sentence[:400],
+                    "type": "definition",
+                }
+            )
+
             break
 
     return found
-
 # ----------------------------------------------------------------------------- layout checks
 def layout_notes(raw_text: str, flat_text: str, n_drafts: int, has_q_marker: bool) -> list[str]:
     notes = []

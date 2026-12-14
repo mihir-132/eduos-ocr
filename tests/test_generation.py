@@ -165,3 +165,101 @@ def test_gujarati_numbered_exercise_questions_are_detected():
         "સમગ્ર બ્રહ્માંડમાં કોણ વ્યાપેલું છે?",
         "પરમાત્માએ વૈવિધ્યપૂર્ણ સૃષ્ટિનું સર્જન શા માટે કર્યું છે?",
     ]
+
+
+def test_wrapped_definition_preserves_complete_sentence():
+    text = (
+        "Some of the proteins are composed of two or more polypeptide\n"
+        "chains referred to as sub-units. The spatial\n"
+        "arrangement of these subunits with respect to each\n"
+        "other is known as quaternary structure."
+    )
+
+    drafts, _ = gen([page(text)])
+
+    matches = [
+        d for d in drafts
+        if d.question == "What is meant by quaternary structure?"
+    ]
+
+    assert len(matches) == 1
+    assert matches[0].answer == (
+        "The spatial arrangement of these subunits "
+        "with respect to each other is known as "
+        "quaternary structure."
+    )
+
+
+def test_numbered_heading_stays_separate_from_prose():
+    from eduos_ocr.generate import normalize_page
+    from eduos_ocr.rules import SENT
+
+    text = (
+        "2. Williamson synthesis\n"
+        "It is an important laboratory method for the preparation of\n"
+        "symmetrical and unsymmetrical ethers."
+    )
+
+    normalized = normalize_page(text)
+
+    assert "2. Williamson synthesis" + SENT in normalized
+
+    drafts, _ = gen([page(text)])
+
+    assert not any(
+        "Williamson synthesis It" in d.question
+        for d in drafts
+    )
+
+
+def test_multiline_figure_caption_does_not_contaminate_definition():
+    text = (
+        "Fig. 10.4: Primary,\n"
+        "secondary, tertiary\n"
+        "and quaternary\n"
+        "structures of\n"
+        "haemoglobin\n"
+        "Protein found in a biological system with a unique three-dimensional\n"
+        "structure and biological activity is called a native protein."
+    )
+
+    drafts, _ = gen([page(text)])
+
+    matches = [
+        d for d in drafts
+        if d.question == "What is meant by native protein?"
+    ]
+
+    assert len(matches) == 1
+    assert matches[0].answer == (
+        "Protein found in a biological system with a unique "
+        "three-dimensional structure and biological activity "
+        "is called a native protein."
+    )
+
+
+def test_hindi_danda_separates_definitions():
+    from eduos_ocr.generate import find_definitions
+
+    text = (
+        "प्रकाश संश्लेषण की परिभाषा: पौधों द्वारा भोजन बनाने की प्रक्रिया। "
+        "गुरुत्वाकर्षण की परिभाषा: वस्तुओं के बीच आकर्षण का बल।"
+    )
+
+    definitions = find_definitions(text, "hin", [])
+
+    assert len(definitions) == 2
+
+    assert definitions[0]["question"] == (
+        "प्रकाश संश्लेषण की परिभाषा लिखिए।"
+    )
+    assert definitions[0]["answer"] == (
+        "पौधों द्वारा भोजन बनाने की प्रक्रिया।"
+    )
+
+    assert definitions[1]["question"] == (
+        "गुरुत्वाकर्षण की परिभाषा लिखिए।"
+    )
+    assert definitions[1]["answer"] == (
+        "वस्तुओं के बीच आकर्षण का बल।"
+    )
