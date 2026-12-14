@@ -8,6 +8,7 @@ from collections import defaultdict
 from .config import Settings
 from .models import INFO, WARNING, Draft, Issue
 from . import rules as R
+from .question_quality import assess_gujarati_candidate
 
 SKIP_ISSUE_TYPES = {"unreadable_page", "ocr_unavailable", "ocr_failed", "language_pack_missing",
                     "garbled_text", "blank_text", "pypdf_error"}
@@ -18,19 +19,28 @@ TEXT_FAIL_TYPES = {"unreadable_page", "ocr_unavailable", "ocr_failed", "language
 _TERMINAL = tuple(".à¥¤!?:;,")
 
 
+
 def _is_numbered_heading(line: str) -> bool:
-    """Recognise short numbered section headings."""
+    """Recognise short numbered English and Gujarati section headings."""
+    if len(line) > 45 or line.endswith(_TERMINAL):
+        return False
+
     return bool(
-        len(line) <= 45
-        and re.match(r"^\d+[.)]\s+[A-Z]", line)
-        and not line.endswith(_TERMINAL)
+        re.match(
+            r"^\d+(?:\.\d+)*[.)]?\s+[A-Z\u0A80-\u0AFF]",
+            line,
+        )
     )
 
 
 def _is_figure_caption(line: str) -> bool:
-    """Recognise the beginning of a figure caption."""
+    """Recognise English and Gujarati figure captions."""
     return bool(
-        re.match(r"^(?:Fig\.?|Figure)\s*\d", line, re.I)
+        re.match(
+            r"^(?:Fig\.?|Figure|આકૃતિ|આકૃ\.?)\s*\d",
+            line,
+            re.I,
+        )
     )
 
 
@@ -51,7 +61,12 @@ def _is_heading_line(line: str) -> bool:
     if len(line) > 45 or line.endswith(_TERMINAL):
         return False
 
-    # Preserve lowercase sentence continuations.
+    # Gujarati has no uppercase or lowercase distinction.
+    # Preserve Gujarati prose unless a structural rule matched.
+    if re.match(r"^[\u0A80-\u0AFF]", line):
+        return False
+
+    # Preserve lowercase English sentence continuations.
     if re.match(r"^[a-z]", line):
         return False
 
@@ -60,6 +75,8 @@ def _is_heading_line(line: str) -> bool:
         return False
 
     return True
+
+
 
 
 def normalize_page(text: str) -> str:
@@ -497,7 +514,38 @@ def generate_drafts(pages: list[dict], settings: Settings) -> tuple[list[Draft],
                 ))
                 continue
 
-            flags = list(dict.fromkeys(item["flags"] + page_flags))
+
+            # Apply Gujarati-specific question and answer validation.
+            quality_flags = []
+
+            if lang == "guj":
+                quality = assess_gujarati_candidate(
+                    item["question"],
+                    answer,
+                )
+
+                if quality.decision == "reject":
+                    issues.append(Issue(
+                        "generation",
+                        name,
+                        sha,
+                        number,
+                        "question_quality_rejected",
+                        WARNING,
+                        f"Rule: {item['rule']}; "
+                        f"Flags: {', '.join(quality.flags)}; "
+                        f"Reasons: {'; '.join(quality.reasons)}; "
+                        f"Question: {item['question']}; "
+                        f"Answer: {answer}"
+                    ))
+                    continue
+
+                quality_flags = quality.flags
+
+            flags = list(dict.fromkeys(
+                item["flags"] + page_flags + quality_flags
+            ))
+
             drafts.append(Draft(
                 draft_id=_make_id(name, sha, number, ordinal, item["rule"], item["question"], answer),
                 question_language=lang, question_type=item["type"], question=item["question"],
