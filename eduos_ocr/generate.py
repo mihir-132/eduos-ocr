@@ -476,7 +476,27 @@ def generate_drafts(pages: list[dict], settings: Settings) -> tuple[list[Draft],
 
         # Extend Gujarati generation beyond definitions.
         if lang == "guj":
-            reason_items = find_gujarati_reasons(text, spans)
+
+            causal_rejections = []
+
+            reason_items = find_gujarati_reasons(
+                text,
+                spans,
+                rejections=causal_rejections,
+            )
+
+            for rejection in causal_rejections:
+                issues.append(Issue(
+                    "generation",
+                    name,
+                    sha,
+                    number,
+                    rejection["reason"],
+                    WARNING,
+                    f"Rule: {rejection['rule']}; "
+                    f"Reason: {rejection['reason']}; "
+                    f"Source: {rejection['source']}"
+                ))
 
             for item in reason_items:
                 if len(item["answer"]) <= settings.max_answer_chars:

@@ -70,7 +70,17 @@ _BAD_CHARACTERS = re.compile(
 _SUSPICIOUS_SYMBOLS = re.compile(r"[€£¥$@]")
 
 
-_LATIN_TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9]*")
+_LATIN_TOKEN = re.compile(
+    r"[A-Za-z][A-Za-z0-9"
+    r"\u2080-\u2089"
+    r"\u2070\u00B9\u00B2\u00B3\u2074-\u2079]*"
+)
+
+
+_SCIENTIFIC_DIGIT_TRANSLATION = str.maketrans(
+    "₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹",
+    "01234567890123456789",
+)
 
 
 # Syntactic chemical formula detection.
@@ -134,12 +144,21 @@ _ALLOWED_LATIN_TERMS = {
 
 
 def _is_allowed_latin_token(token: str) -> bool:
-    """Recognise common scientific notation and terminology."""
-    if token in _ALLOWED_LATIN_TERMS:
+    """Recognise supported scientific notation.
+
+    Translate scientific digits only for validation.
+    Never modify the original source text.
+    """
+    validation_token = token.translate(
+        _SCIENTIFIC_DIGIT_TRANSLATION
+    )
+
+    if validation_token in _ALLOWED_LATIN_TERMS:
         return True
 
-    return bool(_CHEMICAL_FORMULA.fullmatch(token))
-
+    return bool(
+        _CHEMICAL_FORMULA.fullmatch(validation_token)
+    )
 
 def _suspicious_latin_tokens(text: str) -> list[str]:
     """Return unrecognised Latin tokens for review, not correction."""
@@ -148,6 +167,345 @@ def _suspicious_latin_tokens(text: str) -> list[str]:
         for token in _LATIN_TOKEN.findall(text)
         if not _is_allowed_latin_token(token)
     ]
+
+
+_SCIENTIFIC_NOTATION_PATTERNS = [
+
+    # Reaction mechanism OCR substitutions.
+    (
+        "Possible reaction mechanism corruption",
+        re.compile(
+            r"(?<![\w.,])"
+            r"5(?:\s*,\s*|\s*)[12]"
+            r"\s+પ્રક્રિયા"
+        ),
+    ),
+
+    # Missing subscripts within condensed formulas.
+    (
+        "Possible chemical subscript corruption",
+        re.compile(
+            r"(?<![A-Za-z0-9])"
+            r"(?:CH|C|H|NH|CHCH|SO)"
+            r",(?=[A-Z0-9,()]|$)"
+        ),
+    ),
+
+    # Known suspicious OCR formula representations.
+    (
+        "Possible corrupted chemical formula",
+        re.compile(
+            r"(?<![A-Za-z0-9])"
+            r"(?:LiAIH|SOCI|HCI)"
+            r"(?![A-Za-z0-9])"
+        ),
+    ),
+
+    # Possible lost subscript represented by punctuation.
+    (
+        "Possible missing chemical subscript",
+        re.compile(
+            r"(?<![A-Za-z0-9])"
+            r"(?:FeCl|NH|SO|CO|CH),"
+            r"(?=\s*(?:સંયોજન|સમૂહ|વાયુ|"
+            r"જળવિભાજન|બધા|$))"
+        ),
+    ),
+
+    # Possible O-H bond and hydroxyl corruption.
+    (
+        "Possible corrupted bond or functional group",
+        re.compile(
+            r"(?<![\w])"
+            r"(?:"
+            r"0\s*[-–]\s*11\s*બંધ"
+            r"|[-–]011\s*સમૂ[હઢડ]"
+            r"|11\s*[-–]\s*બંધ"
+            r"|।1\s*[-–]\s*બંધ"
+            r")"
+        ),
+    ),
+
+    # Unmatched closing bracket after a bond.
+    (
+        "Possible malformed chemical bond",
+        re.compile(
+            r"(?<![\w\[])"
+            r"[CHONS][-–][CHONS]\]"
+            r"\s*બંધ"
+        ),
+    ),
+
+    # Suspicious Greek-letter substitutions.
+    (
+        "Possible Greek symbol corruption",
+        re.compile(
+            r"(?<![\w])"
+            r"[%૦0]\s*[-–]\s*"
+            r"(?:હાઇડ્રોજન|હાઈડ્રોજન|"
+            r"હાઇડ્રોક્સિ|હાઇડ્રોક્સી|"
+            r"એમિનો)"
+        ),
+    ),
+
+    (
+        "Possible electron symbol corruption",
+        re.compile(
+            r"(?<![\w])"
+            r"7\s*[-–]\s*ઇલેક્ટ્રોન"
+        ),
+    ),
+
+    # Possible hybridization OCR substitutions.
+    (
+        "Possible hybridization notation corruption",
+        re.compile(
+            r"(?<![\w])"
+            r"5\[(?:72|9)"
+            r"\s*[-–]?\s*"
+            r"(?:સંકૃત|સંકરણ)"
+        ),
+    ),
+
+    # Rotation angle corruption.
+    (
+        "Possible missing degree symbol",
+        re.compile(
+            r"(?<![\w.,])"
+            r"1800(?:નું|ના|નો)?"
+            r"\s+ભ્રમણ"
+        ),
+    ),
+
+    # Possible ortho/para prefix corruption.
+    (
+        "Possible chemical position prefix corruption",
+        re.compile(
+            r"(?<![\w])"
+            r"(?:૦|0|/9)\s*[-–]\s*"
+            r"ન[ા]?ઇટ્રોફિનોલ"
+            r"|(?<![\w])"
+            r"(?:૦|0|/9)\s*[-–]\s*"
+            r"નાઈટ્રોફિનોલ"
+        ),
+    ),
+
+    # Possible stereochemical configuration corruption.
+    (
+        "Possible stereochemical notation corruption",
+        re.compile(
+            r"(?<![\w])"
+            r"12\s*[-–]\s*વિન્યાસ"
+        ),
+    ),
+
+    # Possible carbon-position corruption.
+    (
+        "Possible carbon position corruption",
+        re.compile(
+            r"ગ્લુકોઝ\s+એકમના\s+"
+            r"61\s+સ્થાને"
+        ),
+    ),
+
+    # Possible reagent formula corruption.
+    (
+        "Possible reagent notation corruption",
+        re.compile(
+            r"(?<![A-Za-z0-9])"
+            r"HBr\s+અથવા\s+111"
+            r"(?![0-9])"
+        ),
+    ),
+]
+
+
+# Scientific notation V2.
+# Additional context-sensitive OCR corruption patterns.
+
+_SCIENTIFIC_NOTATION_V2_PATTERNS = [
+
+    # Possible missing subscript in sulfur oxide
+    # notation when accompanied by gaseous products.
+    (
+        "Possible corrupted gas formula",
+        re.compile(
+            r"(?<![A-Za-z0-9])"
+            r"SO,"
+            r"(?=\s*અને\s+"
+            r"(?:HCl|HCI|HBr)"
+            r"\s+વાયુ)"
+        ),
+    ),
+
+    # Suspicious sulfur oxide notation in
+    # thionyl chloride reaction context.
+    (
+        "Possible corrupted reagent formula",
+        re.compile(
+            r"(?:થાયોનિલ|થાયોનાઈલ)"
+            r"\s+ક્લોરા[ઇઈ]ડ"
+            r"[^.!?।]{0,160}?"
+            r"(?P<notation>SO,)"
+            r"(?=\s*અને\s+"
+            r"(?:HCl|HCI|HBr)"
+            r"(?![A-Za-z0-9]))"
+        ),
+    ),
+
+    # Currency-like OCR substitutions in bonds.
+    (
+        "Possible corrupted chemical structure",
+        re.compile(
+            r"(?<!\w)"
+            r"€[-–](?:\(\||૫)"
+            r"(?=\s*બંધ)"
+        ),
+    ),
+
+    # Corrupted functional group notation.
+    (
+        "Possible corrupted functional group",
+        re.compile(
+            r"(?<!\w)"
+            r"[-–]€11,"
+            r"(?=\s*(?:સમૂહ|ના\s+સ્થાને))"
+        ),
+    ),
+
+    # Suspicious ortho/para directing notation.
+    (
+        "Possible chemical directing prefix corruption",
+        re.compile(
+            r"(?<!\w)"
+            r"[૦0]\s*,\s*/"
+            r"(?=\s*નિર્દેશક)"
+        ),
+    ),
+
+    # Greek-letter corruption in aldol condensation.
+    # Preserve legitimate ortho prefixes elsewhere.
+    (
+        "Possible aldol Greek symbol corruption",
+        re.compile(
+            r"(?:આલ્ડોલ|એલ્ડોલ)"
+            r"\s+સંઘનન"
+            r"[^.!?।]{0,300}?"
+            r"(?P<notation>"
+            r"(?<![A-Za-z0-9])"
+            r"o\s*[-–]\s*"
+            r"હ[ા]ઇડ્રોક્સિઆલ્ડિહાઇડ"
+            r")"
+        ),
+    ),
+
+    # Greek-letter corruption in amino acid context.
+    (
+        "Possible amino acid carbon symbol corruption",
+        re.compile(
+            r"એમિનો\s+એસિડ"
+            r"[^.!?।]{0,160}?"
+            r"(?P<notation>"
+            r"ભ\s*[-–]\s*કાર્બન"
+            r")"
+            r"(?=\s*પરમાણુ)"
+        ),
+    ),
+]
+
+
+_AMINE_CONTEXT = re.compile(
+    r"એમ[ા]?[ઇઈ]ન"
+)
+
+
+_CORRUPTED_AMINE_GROUP = re.compile(
+    r"\(\s*(?P<notation>ON-H|ON-)\s*\)"
+)
+
+
+def _scientific_notation_v2_problems(
+    text: str,
+) -> list[str]:
+    """Detect additional context-dependent corruption.
+
+    Return suspicious source expressions without
+    modifying or reconstructing the source.
+    """
+    problems = []
+
+    for description, pattern in (
+        _SCIENTIFIC_NOTATION_V2_PATTERNS
+    ):
+        for match in pattern.finditer(text):
+
+            notation = (
+                match.groupdict().get("notation")
+                or match.group(0)
+            )
+
+            problem = f"{description}: {notation}"
+
+            if problem not in problems:
+                problems.append(problem)
+
+    # Inspect parenthesised amine groups only when
+    # nearby text establishes an amine context.
+    for match in _CORRUPTED_AMINE_GROUP.finditer(
+        text
+    ):
+        start = max(0, match.start() - 100)
+        end = min(len(text), match.end() + 100)
+
+        context = text[start:end]
+
+        if not _AMINE_CONTEXT.search(context):
+            continue
+
+        problem = (
+            "Possible corrupted amine notation: "
+            + match.group("notation")
+        )
+
+        if problem not in problems:
+            problems.append(problem)
+
+    return problems
+
+
+
+def _scientific_notation_problems(
+    text: str,
+) -> list[str]:
+    """Identify suspicious scientific notation.
+
+    Combine V1 and V2 review explanations without
+    correcting or replacing any source characters.
+    """
+    problems = []
+
+    # Existing scientific notation V1 rules.
+    for description, pattern in (
+        _SCIENTIFIC_NOTATION_PATTERNS
+    ):
+        for match in pattern.finditer(text):
+            problem = (
+                f"{description}: "
+                f"{match.group(0)}"
+            )
+
+            if problem not in problems:
+                problems.append(problem)
+
+    # Additional context-sensitive V2 rules.
+    for problem in (
+        _scientific_notation_v2_problems(text)
+    ):
+        if problem not in problems:
+            problems.append(problem)
+
+    return problems
+
 
 
 def _question_concept(question: str) -> str:
@@ -315,6 +673,23 @@ def assess_gujarati_candidate(
             "Unrecognised Latin tokens in answer: "
             + ", ".join(answer_tokens),
         )
+
+
+
+    # Screen scientific notation without changing
+    # the original question or answer.
+    for field_name, content in (
+        ("Question", question),
+        ("Answer", answer),
+    ):
+        for problem in _scientific_notation_problems(
+            content
+        ):
+            add_problem(
+                "suspected_scientific_notation_corruption",
+                f"{field_name}: {problem}",
+            )
+
 
     # Detect answers that appear to begin in the middle
     # of a sentence.
