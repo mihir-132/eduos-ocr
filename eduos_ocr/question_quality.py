@@ -143,30 +143,236 @@ _ALLOWED_LATIN_TERMS = {
 }
 
 
+# Scientific Quality V3.
+# Recognised periodic table element symbols.
+# Formula syntax alone does not establish chemical validity.
+
+_CHEMICAL_ELEMENT_SYMBOLS = frozenset(
+    (
+        "H He "
+        "Li Be B C N O F Ne "
+        "Na Mg Al Si P S Cl Ar "
+        "K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn "
+        "Ga Ge As Se Br Kr "
+        "Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd "
+        "In Sn Sb Te I Xe "
+        "Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy "
+        "Ho Er Tm Yb Lu "
+        "Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi "
+        "Po At Rn "
+        "Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf "
+        "Es Fm Md No Lr "
+        "Rf Db Sg Bh Hs Mt Ds Rg Cn "
+        "Nh Fl Mc Lv Ts Og"
+    ).split()
+)
+
+
+_CHEMICAL_ELEMENT_COMPONENT = re.compile(
+    r"([A-Z][a-z]?)([0-9]*)"
+)
+
+
+# Explicit scientific abbreviations and generic
+# chemical representations that are not element formulas.
+
+_ADDITIONAL_SCIENTIFIC_TERMS = frozenset({
+    "DDT",
+    "DNP",
+    "RNH2",
+    "R2NH",
+    "R3N",
+    "RCOOH",
+    "ROH",
+    "RX",
+})
+
+
+# Known OCR confusions must not be accepted merely
+# because their characters resemble element symbols.
+
+_KNOWN_SUSPICIOUS_FORMULAS = frozenset({
+    "SOCI",
+    "LiAIH",
+    "HCI",
+})
+
+
+def _is_supported_chemical_formula(
+    token: str,
+) -> bool:
+    """Check formula syntax and recognised element symbols."""
+
+    if token in _KNOWN_SUSPICIOUS_FORMULAS:
+        return False
+
+    if not _CHEMICAL_FORMULA.fullmatch(token):
+        return False
+
+    components = list(
+        _CHEMICAL_ELEMENT_COMPONENT.finditer(token)
+    )
+
+    if not components:
+        return False
+
+    for component in components:
+
+        symbol = component.group(1)
+        quantity = component.group(2)
+
+        if symbol not in _CHEMICAL_ELEMENT_SYMBOLS:
+            return False
+
+        if quantity and not quantity.strip("0"):
+            return False
+
+    return True
+
+
 def _is_allowed_latin_token(token: str) -> bool:
     """Recognise supported scientific notation.
 
     Translate scientific digits only for validation.
     Never modify the original source text.
     """
+
     validation_token = token.translate(
         _SCIENTIFIC_DIGIT_TRANSLATION
     )
 
+    if validation_token in _KNOWN_SUSPICIOUS_FORMULAS:
+        return False
+
     if validation_token in _ALLOWED_LATIN_TERMS:
         return True
 
-    return bool(
-        _CHEMICAL_FORMULA.fullmatch(validation_token)
+    if validation_token in _ADDITIONAL_SCIENTIFIC_TERMS:
+        return True
+
+    return _is_supported_chemical_formula(
+        validation_token
     )
 
+
+# Recognise scientific Greek symbols only in
+# supported Gujarati scientific terminology.
+
+_VALID_GREEK_NOTATION = re.compile(
+    r"(?<![\w\u0A80-\u0AFF])"
+    r"(?P<symbol>"
+    r"[αβ](?=\s*[-–]\s*(?:"
+    r"કાર્બન|"
+    r"હા[ઇઈ]ડ્રોજન|"
+    r"હા[ઇઈ]ડ્રોક્સ[િી]|"
+    r"એમિનો\s+એસિડ"
+    r"))"
+    r"|"
+    r"[πσ](?=\s*[-–]\s*(?:"
+    r"ઇલેક્ટ્રોન|બંધ"
+    r"))"
+    r")"
+)
+
+
+# Recognise positional chemical abbreviations
+# only when supported by nearby terminology.
+
+_VALID_POSITION_NOTATION = re.compile(
+    r"(?<![\w\u0A80-\u0AFF])"
+    r"(?:"
+    r"o\s*,\s*p(?=\s+નિર્દેશક)"
+    r"|"
+    r"[opm](?=\s*[-–]\s*"
+    r"ના[ઇઈ]ટ્રોફિનોલ)"
+    r")"
+)
+
+
+def _scientific_script_text(text: str) -> str:
+    """Prepare temporary text for script validation.
+
+    Mask only recognised Greek scientific symbols.
+    Preserve all other characters for inspection.
+
+    Never modify the original question or answer.
+    """
+
+    return _VALID_GREEK_NOTATION.sub(
+        " ",
+        text,
+    )
+
+
+def _scientific_position_text(text: str) -> str:
+    """Mask contextual chemical position abbreviations.
+
+    Unrelated occurrences of o, p and m remain
+    available for normal Latin token validation.
+    """
+
+    return _VALID_POSITION_NOTATION.sub(
+        lambda match: " " * len(match.group(0)),
+        text,
+    )
+
+
+# Recognise picometre units only after a numerical
+# measurement. Preserve case sensitivity and boundaries.
+
+_VALID_PICOMETRE_MEASUREMENT = re.compile(
+    r"(?<![\w\u0A80-\u0AFF.,])"
+    r"[+-]?\d+(?:\.\d+)?"
+    r"[ \t]*"
+    r"(?P<unit>pm)"
+    r"(?![\w\u0A80-\u0AFF])"
+)
+
+
+def _scientific_measurement_text(
+    text: str,
+) -> str:
+    """Mask recognised measurement units for validation.
+
+    Preserve numerical values and all unrelated tokens.
+    Never modify the original source content.
+    """
+
+    characters = list(text)
+
+    for match in _VALID_PICOMETRE_MEASUREMENT.finditer(
+        text
+    ):
+
+        start, end = match.span("unit")
+
+        characters[start:end] = (
+            [" "] * (end - start)
+        )
+
+    return "".join(characters)
+
+
+
 def _suspicious_latin_tokens(text: str) -> list[str]:
-    """Return unrecognised Latin tokens for review, not correction."""
+    """Return unsupported Latin tokens for review."""
+
+    validation_text = _scientific_position_text(
+        text
+    )
+
+    validation_text = _scientific_measurement_text(
+        validation_text
+    )
+
     return [
         token
-        for token in _LATIN_TOKEN.findall(text)
+        for token in _LATIN_TOKEN.findall(
+            validation_text
+        )
         if not _is_allowed_latin_token(token)
     ]
+
 
 
 _SCIENTIFIC_NOTATION_PATTERNS = [
@@ -590,8 +796,11 @@ def assess_gujarati_candidate(
             "Answer contains undecodable characters.",
         )
 
-    question_counts = script_counts(question)
-    answer_counts = script_counts(answer)
+    question_script_text = _scientific_script_text(question)
+    answer_script_text = _scientific_script_text(answer)
+
+    question_counts = script_counts(question_script_text)
+    answer_counts = script_counts(answer_script_text)
 
     # A Gujarati question must contain Gujarati text.
     if question and question_counts["guj"] == 0:
@@ -643,13 +852,13 @@ def assess_gujarati_candidate(
         )
 
     # Questions use a stricter script threshold than answers.
-    if question and script_ratio(question, "guj") < 0.65:
+    if question and script_ratio(question_script_text, "guj") < 0.65:
         add_problem(
             "suspected_ocr_corruption",
             "Question has a low Gujarati script ratio.",
         )
 
-    if answer and script_ratio(answer, "guj") < 0.45:
+    if answer and script_ratio(answer_script_text, "guj") < 0.45:
         add_problem(
             "suspected_ocr_corruption",
             "Answer has a low Gujarati script ratio.",
