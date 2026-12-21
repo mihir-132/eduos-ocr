@@ -54,6 +54,19 @@ class CorrectionSession:
         "source_excerpt",
     )
 
+    RESERVED_EXPORT_FIELDS = frozenset({
+        "original_question",
+        "original_answer",
+        "corrected_question",
+        "corrected_answer",
+        "correction_count",
+        "has_corrections",
+        "source_verified",
+        "validation_status",
+        "review_status",
+        "corrections",
+    })
+
     def __init__(self, draft: dict[str, Any]):
 
         missing = [
@@ -92,6 +105,14 @@ class CorrectionSession:
         self._source_verified = False
         self._validation_status = "Not validated"
         self._review_status = "Pending"
+
+    # Read-only original draft snapshot.
+
+    @property
+    def original_draft(self) -> dict[str, Any]:
+        """Return an independent copy of the original draft."""
+
+        return deepcopy(self._original_draft)
 
     # Read-only source metadata.
 
@@ -418,6 +439,18 @@ class CorrectionSession:
 
     def to_dict(self) -> dict[str, Any]:
         """Export original content and correction history."""
+
+        collisions = sorted(
+            set(self._original_draft).intersection(
+                self.RESERVED_EXPORT_FIELDS
+            )
+        )
+
+        if collisions:
+            raise ValueError(
+                "Reserved correction metadata field collision: "
+                + ", ".join(collisions)
+            )
 
         result = deepcopy(self._original_draft)
 
