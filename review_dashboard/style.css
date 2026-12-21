@@ -1,0 +1,538 @@
+/* ==================================================
+   EduOS Review Dashboard
+   Basic functional stylesheet
+   ================================================== */
+
+
+/* Global settings */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+    color: #222222;
+    font-family: Arial, "Nirmala UI", Shruti, Mangal, sans-serif;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+p,
+li,
+dd {
+    overflow-wrap: anywhere;
+}
+
+
+/* Dashboard header */
+
+#dashboard-header {
+    background: #ffffff;
+    border-bottom: 1px solid #cccccc;
+    padding: 20px 24px;
+}
+
+#dashboard-header h1 {
+    margin: 0 0 8px;
+}
+
+#dashboard-header p {
+    margin: 4px 0;
+}
+
+#server-status {
+    display: inline-block;
+    margin: 8px 0;
+    padding: 6px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+}
+
+#server-status.connected {
+    background: #edf7ed;
+    color: #176b2c;
+    border-color: #8bc49a;
+}
+
+#server-status.disconnected {
+    background: #fff0f0;
+    color: #a32121;
+    border-color: #dca0a0;
+}
+
+
+/* Main dashboard */
+
+#dashboard-main {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    min-width: 0;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+}
+
+section h2 {
+    margin-top: 0;
+}
+
+#dataset-content {
+    min-width: 0;
+}
+
+
+/* Input controls */
+
+.control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+label {
+    font-weight: 600;
+}
+
+button,
+select,
+input {
+    font: inherit;
+    max-width: 100%;
+    min-height: 38px;
+    padding: 7px 10px;
+    color: #222222;
+    background: #ffffff;
+    border: 1px solid #aaaaaa;
+    border-radius: 4px;
+}
+
+button {
+    cursor: pointer;
+    background: #eeeeee;
+}
+
+button:hover:not(:disabled) {
+    background: #dddddd;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid #2457a6;
+    outline-offset: 2px;
+}
+
+#dataset-select {
+    flex: 1;
+    min-width: 0;
+    max-width: 900px;
+}
+
+#category-select {
+    min-width: 200px;
+}
+
+#dataset-count,
+#dataset-path,
+#category-description,
+#record-count {
+    color: #555555;
+}
+
+#dataset-path {
+    overflow-wrap: anywhere;
+}
+
+
+/* Loading and error messages */
+
+#message-section {
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+#message-section:has(> [hidden]:first-child)
+    :is(p, div) {
+    overflow-wrap: anywhere;
+}
+
+#loading-message {
+    padding: 12px;
+    background: #eef4fc;
+    border: 1px solid #b8cce6;
+    border-radius: 4px;
+}
+
+#error-message {
+    padding: 12px;
+    background: #fff0f0;
+    color: #a32121;
+    border: 1px solid #dca0a0;
+    border-radius: 4px;
+    white-space: pre-wrap;
+}
+
+#dataset-errors {
+    margin-top: 12px;
+    padding: 16px;
+    background: #fff8e6;
+    border: 1px solid #dfc47c;
+    border-radius: 4px;
+}
+
+#dataset-error-list {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+#dataset-error-list > * {
+    margin-bottom: 10px;
+}
+
+
+/* Dataset overview */
+
+#overview-metrics {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(180px, 100%), 1fr)
+    );
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.metric {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    background: #fafafa;
+}
+
+.metric dt {
+    margin-bottom: 6px;
+    color: #555555;
+    font-size: 0.9rem;
+}
+
+.metric dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+#available-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+#available-categories li {
+    padding: 4px 10px;
+    background: #f0f0f0;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+}
+
+
+/* Statistics */
+
+#statistics-content {
+    min-width: 0;
+}
+
+.statistics-group {
+    min-width: 0;
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+}
+
+.statistics-group h3,
+.statistics-group h4 {
+    margin-top: 0;
+}
+
+.statistics-group dl {
+    margin: 8px 0;
+}
+
+.statistics-group dt {
+    font-weight: 600;
+}
+
+.statistics-group dd {
+    margin: 0 0 8px 0;
+}
+
+.statistics-group table {
+    width: 100%;
+    table-layout: auto;
+}
+
+
+/* Search and filtering */
+
+#filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    background: #fafafa;
+}
+
+#filter-controls .control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+}
+
+#filter-controls input,
+#filter-controls select {
+    width: 100%;
+    max-width: 320px;
+}
+
+#search-input {
+    min-width: 0;
+    width: 280px;
+}
+
+
+/* Record tables */
+
+.table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow: auto;
+    border: 1px solid #cccccc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+caption {
+    padding: 10px;
+    font-weight: 600;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid #dddddd;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #eeeeee;
+    font-weight: 600;
+}
+
+#record-table th {
+    min-width: 110px;
+}
+
+#record-table td {
+    min-width: 110px;
+    max-width: 500px;
+    white-space: pre-wrap;
+    word-break: normal;
+}
+
+#record-table tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+#record-table tbody tr:hover {
+    background: #f0f4fa;
+}
+
+#record-table td pre {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* Empty record state */
+
+#empty-records-message {
+    padding: 16px;
+    color: #555555;
+    background: #f5f5f5;
+    border: 1px solid #dddddd;
+}
+
+
+/* JSON document viewer */
+
+#document-container {
+    min-width: 0;
+    margin-top: 16px;
+}
+
+#document-content {
+    max-width: 100%;
+    max-height: 650px;
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    background: #f5f5f5;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    font-family: Consolas, "Nirmala UI", monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* Pagination */
+
+#pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#page-information {
+    padding: 4px 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* No dataset state */
+
+#no-dataset-section {
+    text-align: center;
+    color: #555555;
+}
+
+
+/* Dashboard footer */
+
+#dashboard-footer {
+    padding: 16px 24px;
+    background: #ffffff;
+    border-top: 1px solid #cccccc;
+    color: #555555;
+    font-size: 0.9rem;
+}
+
+#dashboard-footer p {
+    margin: 4px 0;
+}
+
+
+/* JavaScript unavailable */
+
+noscript p {
+    margin: 20px;
+    padding: 12px;
+    background: #fff0f0;
+    color: #a32121;
+    border: 1px solid #dca0a0;
+}
+
+
+/* Basic small-screen compatibility */
+
+@media (max-width: 700px) {
+
+    #dashboard-header {
+        padding: 16px;
+    }
+
+    #dashboard-main {
+        padding: 10px;
+    }
+
+    section {
+        padding: 12px;
+    }
+
+    #dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .control-group {
+        align-items: stretch;
+    }
+
+    #dataset-select,
+    #category-select {
+        flex-basis: 100%;
+        min-width: 0;
+        width: 100%;
+    }
+
+    #filter-controls .control-group {
+        width: 100%;
+    }
+
+    #filter-controls input,
+    #filter-controls select {
+        width: 100%;
+        max-width: none;
+    }
+
+    #record-table td {
+        max-width: 320px;
+    }
+
+    #dashboard-footer {
+        padding: 12px;
+    }
+}

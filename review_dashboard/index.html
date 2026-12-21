@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="EduOS OCR and question generation review dashboard"
+    >
+
+    <title>EduOS Review Dashboard</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Dashboard header -->
+
+    <header id="dashboard-header">
+        <h1>EduOS Review Dashboard</h1>
+
+        <p>OCR and Question Generation Review</p>
+
+        <div id="server-status" role="status">
+            Checking server connection...
+        </div>
+
+        <p>Localhost | Read-only</p>
+    </header>
+
+
+    <!-- Main dashboard -->
+
+    <main id="dashboard-main">
+
+        <!-- Dataset controls -->
+
+        <section id="dataset-section">
+
+            <h2>Dataset Selection</h2>
+
+            <div class="control-group">
+
+                <label for="dataset-select">
+                    Select dataset
+                </label>
+
+                <select id="dataset-select" disabled>
+                    <option value="">
+                        Loading datasets...
+                    </option>
+                </select>
+
+                <button
+                    id="refresh-button"
+                    type="button"
+                    disabled
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+            <p id="dataset-count"></p>
+
+            <p id="dataset-path"></p>
+
+        </section>
+
+
+        <!-- Loading and error messages -->
+
+        <section
+            id="message-section"
+            aria-label="Dashboard messages"
+        >
+
+            <p
+                id="loading-message"
+                role="status"
+                hidden
+            >
+                Loading dataset...
+            </p>
+
+            <div
+                id="error-message"
+                role="alert"
+                hidden
+            ></div>
+
+            <div
+                id="dataset-errors"
+                hidden
+            >
+                <h2>Dataset Loading Errors</h2>
+
+                <div id="dataset-error-list"></div>
+            </div>
+
+        </section>
+
+
+        <!-- Dataset content -->
+
+        <div id="dataset-content" hidden>
+
+            <!-- Dataset overview -->
+
+            <section id="overview-section">
+
+                <h2>Dataset Overview</h2>
+
+                <h3 id="dataset-name"></h3>
+
+                <dl id="overview-metrics">
+
+                    <div class="metric">
+                        <dt>Discovered files</dt>
+                        <dd id="metric-file-count">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Loaded files</dt>
+                        <dd id="metric-loaded-files">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Dataset size</dt>
+                        <dd id="metric-size">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Loading errors</dt>
+                        <dd id="metric-errors">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Generated questions</dt>
+                        <dd id="metric-drafts">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Flagged questions</dt>
+                        <dd id="metric-flagged">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Unflagged questions</dt>
+                        <dd id="metric-unflagged">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Flagged percentage</dt>
+                        <dd id="metric-flagged-percent">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Extracted pages</dt>
+                        <dd id="metric-pages">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Reported issues</dt>
+                        <dd id="metric-issues">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Correction proposals</dt>
+                        <dd id="metric-corrections">--</dd>
+                    </div>
+
+                    <div class="metric">
+                        <dt>Scientific review findings</dt>
+                        <dd id="metric-scientific">--</dd>
+                    </div>
+
+                </dl>
+
+                <p>
+                    Unavailable metrics are displayed as N/A.
+                    A value of zero represents available data
+                    containing no matching records.
+                </p>
+
+                <h3>Available Data Categories</h3>
+
+                <ul id="available-categories"></ul>
+
+            </section>
+
+
+            <!-- Dataset statistics -->
+
+            <section id="statistics-section">
+
+                <h2>Dataset Statistics</h2>
+
+                <div id="statistics-content"></div>
+
+            </section>
+
+
+            <!-- Data viewer -->
+
+            <section id="records-section">
+
+                <h2>Dataset Records</h2>
+
+                <div class="control-group">
+
+                    <label for="category-select">
+                        Data category
+                    </label>
+
+                    <select id="category-select" disabled>
+                        <option value="">
+                            Select a category
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <!-- Correction application modes -->
+
+                <div
+                    id="application-mode-section"
+                    class="control-group"
+                    hidden
+                >
+
+                    <label for="application-mode-select">
+                        Application mode
+                    </label>
+
+                    <select id="application-mode-select">
+
+                        <option value="apply">
+                            Apply
+                        </option>
+
+                        <option value="propose">
+                            Propose
+                        </option>
+
+                        <option value="verified">
+                            Verified
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Selected category information -->
+
+                <h3 id="category-title"></h3>
+
+                <p id="category-description"></p>
+
+                <p
+                    id="record-count"
+                    role="status"
+                ></p>
+
+
+                <!-- Search and filter controls -->
+
+                <div id="filter-controls" hidden>
+
+                    <div class="control-group">
+
+                        <label for="search-input">
+                            Search records
+                        </label>
+
+                        <input
+                            id="search-input"
+                            type="search"
+                            placeholder="Search text..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <label for="language-filter">
+                            Language
+                        </label>
+
+                        <select id="language-filter">
+                            <option value="">
+                                All languages
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <label for="type-filter">
+                            Question type
+                        </label>
+
+                        <select id="type-filter">
+                            <option value="">
+                                All question types
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <label for="status-filter">
+                            Status
+                        </label>
+
+                        <select id="status-filter">
+                            <option value="">
+                                All statuses
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <label for="flag-filter">
+                            Quality flag
+                        </label>
+
+                        <select id="flag-filter">
+                            <option value="">
+                                All flags
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <button
+                        id="clear-filters-button"
+                        type="button"
+                    >
+                        Clear filters
+                    </button>
+
+                </div>
+
+
+                <!-- Empty category message -->
+
+                <p
+                    id="empty-records-message"
+                    role="status"
+                    hidden
+                >
+                    No records available.
+                </p>
+
+
+                <!-- Collection record table -->
+
+                <div
+                    id="record-table-container"
+                    class="table-container"
+                    hidden
+                >
+
+                    <table id="record-table">
+
+                        <caption id="record-table-caption">
+                            Dataset records
+                        </caption>
+
+                        <thead id="record-table-head"></thead>
+
+                        <tbody id="record-table-body"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- JSON document viewer -->
+
+                <div id="document-container" hidden>
+
+                    <h3>Document Contents</h3>
+
+                    <pre id="document-content"></pre>
+
+                </div>
+
+
+                <!-- Pagination controls -->
+
+                <div id="pagination-controls" hidden>
+
+                    <label for="page-size-select">
+                        Records per page
+                    </label>
+
+                    <select id="page-size-select">
+
+                        <option value="10">10</option>
+
+                        <option value="25" selected>
+                            25
+                        </option>
+
+                        <option value="50">50</option>
+
+                        <option value="100">100</option>
+
+                    </select>
+
+                    <button
+                        id="previous-page-button"
+                        type="button"
+                        disabled
+                    >
+                        Previous
+                    </button>
+
+                    <span
+                        id="page-information"
+                        role="status"
+                    >
+                        Page 1 of 1
+                    </span>
+
+                    <button
+                        id="next-page-button"
+                        type="button"
+                        disabled
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- No dataset state -->
+
+        <section id="no-dataset-section" hidden>
+
+            <h2>No Dataset Selected</h2>
+
+            <p id="no-dataset-message">
+                Select an available dataset to begin reviewing.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Dashboard footer -->
+
+    <footer id="dashboard-footer">
+
+        <p>EduOS OCR Review Dashboard</p>
+
+        <p>
+            Review information is read-only.
+            Source verification and educational accuracy
+            are not implied by automated statistics.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript unavailable message -->
+
+    <noscript>
+
+        <p>
+            JavaScript must be enabled to use
+            the EduOS Review Dashboard.
+        </p>
+
+    </noscript>
+
+</body>
+</html>
