@@ -8,3 +8,36 @@ tessdata/*.traineddata
 # Local evaluation PDFs and one-time repair helper 
 input_pdfs/ 
 repair_generate.py
+
+# Bulk question generation - credentials and secrets
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+token.json
+/secrets/
+
+# Local educational dataset storage
+/data/cache/
+/data/downloads/
+/data/registry/
+/data/processed/
+/data/quarantine/
+
+# Local LLM models and runtime files
+/ai_models/
+/models/
+*.gguf
+*.safetensors
+
+# Temporary and incomplete files
+*.part
+*.tmp
+*.backup
+*.pre_validation_backup
+
+# Bulk generation runtime outputs
+/output/bulk_generation/
+/output/model_benchmark/
+/output/development_pilot/
