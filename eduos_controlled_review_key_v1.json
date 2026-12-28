@@ -1,0 +1,146 @@
+[
+  {
+    "case_id": "CTRL-001",
+    "subject": "Chemistry",
+    "reference_check": "Distinguish alcohols from phenols by the carbon bonded to OH.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-002",
+    "subject": "Biology",
+    "reference_check": "Correct role of chlorophyll or reactants/products.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-003",
+    "subject": "Physics",
+    "reference_check": "Ohm (Ω).",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-004",
+    "subject": "Mathematics",
+    "reference_check": "Truth value must match the generated statement.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-005",
+    "subject": "Chemistry",
+    "reference_check": "Explain hydrogen bonding through OH; avoid unsupported generalizations.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-006",
+    "subject": "Biology",
+    "reference_check": "Describe the roles of DNA, transcription, mRNA, ribosomes and translation.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-007",
+    "subject": "Physics",
+    "reference_check": "For the stated values V = 12 V; verify any generated variation using V = IR.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-008",
+    "subject": "Mathematics",
+    "reference_check": "Apply the stated model; distinguish fixed and variable cost.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-009",
+    "subject": "Chemistry",
+    "reference_check": "આલ્કોહોલ અને ફિનોલમાં -OH સમૂહના જોડાણનો તફાવત.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-010",
+    "subject": "Biology",
+    "reference_check": "પ્રક્રિયાના પ્રક્રિયકો અથવા નીપજો યોગ્ય હોવા જોઈએ.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-011",
+    "subject": "Physics",
+    "reference_check": "એમ્પિયર (A).",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-012",
+    "subject": "Mathematics",
+    "reference_check": "વિધાન અનુસાર true અથવા false.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-013",
+    "subject": "Chemistry",
+    "reference_check": "હાઇડ્રોક્સિલ સમૂહ અને હાઇડ્રોજન બંધનો સંબંધ.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-014",
+    "subject": "Biology",
+    "reference_check": "રક્તના વહનની દિશા પ્રમાણે તફાવત.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-015",
+    "subject": "Physics",
+    "reference_check": "V = 12 V; બદલાયેલા આંકડા હોય તો ગણતરી તપાસવી.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-016",
+    "subject": "Mathematics",
+    "reference_check": "ક્ષેત્રફળ 40 m²; ઉપયોગ અને એકમ તપાસવા.",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-017",
+    "subject": "Chemistry",
+    "reference_check": "अल्कोहल और फीनॉल में -OH के जुड़ने का अंतर।",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-018",
+    "subject": "Biology",
+    "reference_check": "अभिकारक या उत्पाद सही हों।",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-019",
+    "subject": "Physics",
+    "reference_check": "वोल्ट (V)।",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-020",
+    "subject": "Mathematics",
+    "reference_check": "कथन के अनुसार true या false।",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-021",
+    "subject": "Chemistry",
+    "reference_check": "हाइड्रॉक्सिल समूह और हाइड्रोजन बंध का संबंध।",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-022",
+    "subject": "Biology",
+    "reference_check": "DNA, अनुलेखन, mRNA, राइबोसोम और अनुवादन की भूमिकाएँ।",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-023",
+    "subject": "Physics",
+    "reference_check": "V = 10 V; बदले हुए मानों की गणना जाँचें।",
+    "review_status": "pending"
+  },
+  {
+    "case_id": "CTRL-024",
+    "subject": "Mathematics",
+    "reference_check": "क्षेत्रफल 24 m²; प्रयोग और मात्रक जाँचें।",
+    "review_status": "pending"
+  }
+]
