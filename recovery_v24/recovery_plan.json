@@ -1,0 +1,1878 @@
+{
+  "schema": "eduos.recovery_plan.1",
+  "count": 48,
+  "entries": [
+    {
+      "parent_candidate_id": "2caa2723764138db17de798392d9fb200d2ced21fbcb5e203b709990db927f47",
+      "parent_candidate_digest": "2f91ff25151d17443839aefe7a55298d5b4d689e0fcb91d5d0866407aea31cba",
+      "source_id": "6160ddc8c6b5b9eab7263c8c07bc1ee578768ecc5bd5dc9c97dab5df2615a497",
+      "source_span": {
+        "source_filename": "lech104.pdf",
+        "source_sha256": "4f33bf2825d1d693b78ae52c13002f45bce3881a3934790eaf34133b6ccb8972",
+        "page_number": 1,
+        "start_offset": 322,
+        "end_offset": 451,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "87de8ab3b456e1fbceb630452f954ed5c1f811caf74ee638576aaf0633d39a6e"
+      },
+      "source_text": "The\nnames transition metals  and inner transition  metals\nare often used to refer to the elements of d-and\nf-blocks respectively.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "The names transition metals and inner transition metals are often used for d-block and f-block elements, respectively.",
+        "answer": "true",
+        "explanation": "This is common terminology; strictly, a transition element has an incomplete d subshell in its atom or in at least one of its cations.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 4,
+        "chapter_name": "The d- and f-Block Elements",
+        "topic": "Transition element terminology",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "6a46189bc3f8080dc5013da734df58e405c5be4f01a7c1859a487b766805ca5b",
+      "parent_candidate_digest": "6525049b5f3ea116946dc237bde665b58069357fdf0bd2107782cfecf9504797",
+      "source_id": "43c496aad466b6d02987f935b3ee40a856ad9deabcfe4298d8a2830a2d57605f",
+      "source_span": {
+        "source_filename": "lech101.pdf",
+        "source_sha256": "99d19dbb008280c361496c6e184be91b214d70fb40837749c692c8c52add341f",
+        "page_number": 10,
+        "start_offset": 282,
+        "end_offset": 396,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "9eb93aa82b58e4007a8a482b6d5dd557f23773e339d1bd8831dc2be0e5e2ec9f"
+      },
+      "source_text": "Similarly, for component 2\np2 = p2\n0 x2 (1.13)\nwhere p2\n0\n represents the vapour pressure of the pure component 2.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "In Raoult's law, p₂ = p₂⁰ x₂, what does p₂⁰ denote?",
+        "answer": "Vapour pressure of pure component 2 at the specified temperature.",
+        "explanation": "The partial vapour pressure of component 2 is its pure-component vapour pressure multiplied by its mole fraction.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 1,
+        "chapter_name": "Solutions",
+        "topic": "Raoult's law",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "7d8663264c91398bef57471e6a2d8c74711066bbf934d581cb83be450515b29b",
+      "parent_candidate_digest": "1f6dbd0890dcd54ab1fdcd501d529b03cd674226056de2bba68008f7d6d0c3f6",
+      "source_id": "e792827a5ec9163a9df0553ecd20f556ec1b1afbcd5e44b203c644263de94c3a",
+      "source_span": {
+        "source_filename": "lech104.pdf",
+        "source_sha256": "4f33bf2825d1d693b78ae52c13002f45bce3881a3934790eaf34133b6ccb8972",
+        "page_number": 27,
+        "start_offset": 47,
+        "end_offset": 159,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "552482960b0fd4e743bf28cce1bdf614437b08e8f4fd3b642d885511310f05a8"
+      },
+      "source_text": "The chemistry of the actinoids  is more complex in view of their ability to\nexist in different oxidation states.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Why is actinoid chemistry generally more complex than lanthanoid chemistry?",
+        "answer": "Actinoids exhibit a wider range of oxidation states.",
+        "explanation": "The availability of different oxidation states leads to a greater variety of actinoid compounds.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 4,
+        "chapter_name": "The d- and f-Block Elements",
+        "topic": "Oxidation states of actinoids",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "7c8497fc6f484959dcca662f7bd77424b8e18fd8844ac2c0914bf6a60c621604",
+      "parent_candidate_digest": "a65e343a8e93f3100f2130dd2a2a01a1c65cdfa83821de4f460f3fa30c3b4b1a",
+      "source_id": "20b18c7c4aa37f31277bcffaa487e82cce82582c06a54f8d927e699bd4438fe6",
+      "source_span": {
+        "source_filename": "lebo101.pdf",
+        "source_sha256": "039bad8cf195a93b90fa7857eda95f39bdd4fd278b3c8bced235f3b6cd71c25c",
+        "page_number": 1,
+        "start_offset": 351,
+        "end_offset": 452,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "4f8254766a2888f488ba297267f8a080c8ea80378f118c5bfa92dc4431d766e1"
+      },
+      "source_text": "Sexual mode of\nreproduction enables creation of new variants, so that survival\nadvantage is enhanced.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "How can sexual reproduction contribute to genetic diversity?",
+        "answer": "It produces new combinations of genetic variation.",
+        "explanation": "Genetic variation generated by sexual reproduction may improve the chance of survival under changing conditions; not every variant is advantageous.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Biology",
+        "chapter_number": 1,
+        "chapter_name": "Sexual Reproduction in Flowering Plants",
+        "topic": "Sexual reproduction and variation",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "705b42c5352b69cf4ac6a3d4305197fadf6099ec5dc1c08d5f26d1645a8e3cb6",
+      "parent_candidate_digest": "c888d1883476ece4905d1e60ea32b3b9efd33743a67765e89ce72ff8f9fe879e",
+      "source_id": "914a8da76186244881227ed7f8599280107b97d6950045102388d342aaefbe10",
+      "source_span": {
+        "source_filename": "lebo102.pdf",
+        "source_sha256": "af54d04d912114053befb30adf8e56580fe9ddb49c461160dba150a0d19a07a8",
+        "page_number": 2,
+        "start_offset": 84,
+        "end_offset": 240,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "3dd4f5ab57c5b841fe168263ad1e57042d6c756ce4728a3253aed046baa7935d"
+      },
+      "source_text": "The scrotum helps\nin maintaining the low temperature\nof the testes (2–2.5o C lower than\nthe normal internal body\ntemperature) necessary for\nspermatogenesis.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Approximately how much below normal internal body temperature does the scrotum maintain the testes?",
+        "answer": "2–2.5 °C.",
+        "explanation": "The lower temperature is necessary for normal spermatogenesis.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Biology",
+        "chapter_number": 2,
+        "chapter_name": "Human Reproduction",
+        "topic": "Spermatogenesis",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "d2dbb35f0a06c7dfdb2d1681424a19379c433edee18179e80be465c58f981799",
+      "parent_candidate_digest": "a41c747777847ceeb1a9f1e519780ff4d38e2a98851435f70d852dd994244565",
+      "source_id": "05ef3e68bf7ab3a292247257b0887411da1697bed7ab33d5d8175c21df702fe5",
+      "source_span": {
+        "source_filename": "lebo103.pdf",
+        "source_sha256": "ef03cc524d286eb3ffc225a00422ce28f3fe18ab8e622424f0b1c748b45bf9f3",
+        "page_number": 2,
+        "start_offset": 144,
+        "end_offset": 348,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "df9128c36130cb17ef410f41fe962eb5d6ab0ebe8f1d6f9dcac379df06c07c53"
+      },
+      "source_text": "Creating awareness among people about various reproduction related\naspects and providing facilities and support for building up a\nreproductively healthy society are the major tasks under these\nprogrammes.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "State two major tasks of reproductive health programmes.",
+        "answer": "Create awareness about reproduction-related aspects; provide facilities and support for reproductive health.",
+        "explanation": "Awareness and access to appropriate facilities both contribute to reproductive health.",
+        "options": []
+      },
+      "difficulty": "medium",
+      "marks": 2,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Biology",
+        "chapter_number": 3,
+        "chapter_name": "Reproductive Health",
+        "topic": "Reproductive health programmes",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "06de5917c041bd411fc8603e2800bebd8e4716e57152a6fdf2f2a364c92ae936",
+      "parent_candidate_digest": "75326f1d5dd7d07f8574e6adad06a06e68d65322c4c18dd8064d64b992e99fdc",
+      "source_id": "bf0e31a5b7698a7b9309a41319b82fabb2509ea7bf0e332ea1efd6875aba49ec",
+      "source_span": {
+        "source_filename": "lebo103.pdf",
+        "source_sha256": "ef03cc524d286eb3ffc225a00422ce28f3fe18ab8e622424f0b1c748b45bf9f3",
+        "page_number": 4,
+        "start_offset": 23,
+        "end_offset": 123,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "bf4b43e61ba3e29707834a0188a101d52fd7a2d72fbb1e5045d730e80aa3950d"
+      },
+      "source_text": "Copper T (CuT)\nNatural methods work on the principle of avoiding chances of ovum\nand sperms meeting.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "What is the basic principle of natural methods of contraception?",
+        "answer": "Avoiding the meeting of sperm and ovum.",
+        "explanation": "These methods aim to reduce the chance of fertilisation by preventing sperm and ovum from meeting.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Biology",
+        "chapter_number": 3,
+        "chapter_name": "Reproductive Health",
+        "topic": "Natural contraception",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "6e54bc81e96c675315177cee708b807ad564e7379b6140eedf5f1003f19145a9",
+      "parent_candidate_digest": "20e37cd3ee02723b6108af2ae024de6855b9634583a1f12b3aece8c320c76afb",
+      "source_id": "715f81a7ec8f2a5f5f6d630c46076a6b70fbc0560e0ef76872339f291d9c74e9",
+      "source_span": {
+        "source_filename": "lebo103.pdf",
+        "source_sha256": "ef03cc524d286eb3ffc225a00422ce28f3fe18ab8e622424f0b1c748b45bf9f3",
+        "page_number": 5,
+        "start_offset": 105,
+        "end_offset": 201,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "1f61ef572be551467220bd9d24503b72a35fe2e9c3e515e5d5eb0da896711403"
+      },
+      "source_text": "IUDs are ideal contraceptives\nfor the females who want to delay pregnancy and/or space\nchildren.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "Intrauterine devices (IUDs) can be used to delay pregnancy or space births.",
+        "answer": "true",
+        "explanation": "IUDs are one contraceptive option for those purposes; suitability depends on the individual.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Biology",
+        "chapter_number": 3,
+        "chapter_name": "Reproductive Health",
+        "topic": "Intrauterine devices",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "2da67df32961ee0475cc0fc1d14f02b52d44475a38acc3978578dd80b86dbad8",
+      "parent_candidate_digest": "c68e80ffdb890765e47079c452b73e06a995037f58bcf08038e59adabc9486d9",
+      "source_id": "1b64bb006b39c8907825e409e0cc46b3e4a483e3b698d2283f4107c2a16bea25",
+      "source_span": {
+        "source_filename": "lebo104.pdf",
+        "source_sha256": "d5f14fc2248860c029ab10aec2687165ed84d54917c10cd44057574f1c4bb456",
+        "page_number": 10,
+        "start_offset": 627,
+        "end_offset": 796,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "0d0ef1077376ae67c328a3e1e3eff0f7b4c939b1fb38ccde569fb078869f91db"
+      },
+      "source_text": "Here the genotype ratios were\nexactly as we would expect in any mendelian\nmonohybrid cross, but the phenotype ratios had\nchanged from the 3:1 dominant : recessive ratio.",
+      "origin": "correction_pool",
+      "question_type": "numerical",
+      "question": {
+        "question": "In a monohybrid cross Aa × Aa, what is the expected genotypic ratio of AA : Aa : aa?",
+        "answer": "1 : 2 : 1.",
+        "explanation": "Each parent produces A and a gametes with equal probability. The four equally likely combinations are AA, Aa, Aa and aa, giving 1:2:1.",
+        "options": []
+      },
+      "difficulty": "medium",
+      "marks": 2,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Biology",
+        "chapter_number": 4,
+        "chapter_name": "Principles of Inheritance and Variation",
+        "topic": "Monohybrid genotypic ratio",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "518dde75cfeea1a138e6f32cf0b4a5ea57efa886a4be8d7dc5fbd9bc291e6691",
+      "parent_candidate_digest": "daa04684049b192f18fbf62eb9037fd72fd8b0dc8199889e56ae9dbd8cc26c4b",
+      "source_id": "f5073f439a39950ae200962881f9cebf1bfbcf392a7dfb9585555325c0741de6",
+      "source_span": {
+        "source_filename": "lebo104.pdf",
+        "source_sha256": "d5f14fc2248860c029ab10aec2687165ed84d54917c10cd44057574f1c4bb456",
+        "page_number": 14,
+        "start_offset": 276,
+        "end_offset": 384,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "a62617008adc37b309876839ecdbdb013ba91d9aff3165b68d7c7c6c6502a8bb"
+      },
+      "source_text": "The ratio of 9:3:3:1 can be derived as a combination series of 3 yellow:\n1 green, with 3 round : 1 wrinkled.",
+      "origin": "correction_pool",
+      "question_type": "numerical",
+      "question": {
+        "question": "In a dihybrid F₂ cross of heterozygous peas with independent assortment and complete dominance, what fraction is expected to show both dominant traits?",
+        "answer": "9/16.",
+        "explanation": "Each dominant phenotype has probability 3/4; independent assortment gives (3/4) × (3/4) = 9/16.",
+        "options": []
+      },
+      "difficulty": "medium",
+      "marks": 2,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Biology",
+        "chapter_number": 4,
+        "chapter_name": "Principles of Inheritance and Variation",
+        "topic": "Dihybrid inheritance",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "05520351008cc1fa6ffa447747f75726f6807c3f2cccb79e92c6212e2a61ae1f",
+      "parent_candidate_digest": "01d5710999b108df71552b334ae8cdbec998616dee8cbe8635aef1b1eff61ed9",
+      "source_id": "65c738d5c6147194aa57132e88f053ae4c8ee77dc8712942975ea3ee31adf8b4",
+      "source_span": {
+        "source_filename": "lech101.pdf",
+        "source_sha256": "99d19dbb008280c361496c6e184be91b214d70fb40837749c692c8c52add341f",
+        "page_number": 21,
+        "start_offset": 1417,
+        "end_offset": 1534,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "876283766553c063f5f0cda8c372d8a825912a11cab4227a1cb91b5631727f74"
+      },
+      "source_text": "Osmotic pressure is a\ncolligative property as it depends on the number\nof solute molecules and not on their identity.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Why is osmotic pressure classified as a colligative property?",
+        "answer": "At a fixed temperature it depends on the concentration of dissolved solute particles rather than their chemical identity, for an ideal dilute solution.",
+        "explanation": "The number of osmotically active particles per unit volume determines osmotic pressure in the dilute limit.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 1,
+        "chapter_name": "Solutions",
+        "topic": "Osmotic pressure",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "0a3ec1b19860ac3483e8ca279ba9becbedbace1b823456c637467cd105d34bf5",
+      "parent_candidate_digest": "c124419cfd138916a9000b7150b9eda4431fba836221f63eb628e9d23894dc36",
+      "source_id": "ea063ef379d849b305b2f53c570b30929caa62eaa5379845d96180294bec135f",
+      "source_span": {
+        "source_filename": "lech105.pdf",
+        "source_sha256": "9cca0d995461bb4ba9e02dd4c40b9c3ba40fccfdc132f4a8a0959a82cea209b3",
+        "page_number": 7,
+        "start_offset": 413,
+        "end_offset": 552,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "72fb4a13598700ce0170c9253539f7eb39db2e0023424a6c378ca2eb020a78e5"
+      },
+      "source_text": "Since there are three chloride ions in\nthe compound, the charge on the complex ion must be +3 (since the\ncompound is electrically neutral).",
+      "origin": "correction_pool",
+      "question_type": "numerical",
+      "question": {
+        "question": "A neutral coordination compound contains one complex cation and three chloride counterions. What is the charge number of the complex cation?",
+        "answer": "+3",
+        "explanation": "Each chloride counterion has charge number −1. Electrical neutrality requires z + 3(−1) = 0, so z = +3.",
+        "options": []
+      },
+      "difficulty": "medium",
+      "marks": 2,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 5,
+        "chapter_name": "Coordination Compounds",
+        "topic": "Charge balance in coordination compounds",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "961f2b1423f17bf8b3aa5f9f63cf31859e0e85dc3752a4b4aff62a4282b99ef9",
+      "parent_candidate_digest": "858b59e438cf990469f2d2f7aca35954fc499142aa1edd18b949d08ff1fceacb",
+      "source_id": "9f97ab510f2d91d88372e7719b2eeda2d0f484a97dd99d916de854ec6b1b757b",
+      "source_span": {
+        "source_filename": "lech202.pdf",
+        "source_sha256": "e7aedb4059f435db596bd76015684fa1186be8d6bee4ee4a6c3f2e81f58585be",
+        "page_number": 4,
+        "start_offset": 0,
+        "end_offset": 344,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "5049e2ba002e60265a85cef64b654268c663f05eb1a8bb06dbae6667f9caf1ac"
+      },
+      "source_text": "According to IUPAC system, the name of an alcohol is derived from the\nname of the alkane from which the alcohol is derived, by substituting ‘e’\nof alkane with the suffix ‘ol’. The position of substituents are indicated\nby numerals. For this, the longest carbon chain (parent chain) is\nnumbered starting at the end nearest to the hydroxyl group.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "From which end of the parent chain is a simple monohydric alcohol numbered in IUPAC nomenclature?",
+        "answer": "From the end giving the hydroxyl group the lowest locant.",
+        "explanation": "The hydroxyl group is the principal functional group for a simple alcohol and is assigned the lowest possible position number.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 7,
+        "chapter_name": "Alcohols, Phenols and Ethers",
+        "topic": "Alcohol nomenclature",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "32f41e8ac4cffe6b2d991e8e4f24fd2df2d89400173587c13501c660143920a7",
+      "parent_candidate_digest": "125c208f799d7b32e9c1eb578ecdd6dddd1665fcfa3f95d65ff2f9fa3b93888e",
+      "source_id": "6b13a0a44ec202d670e92cb22d807df1740aa02e0991313f728f13a129d88cf8",
+      "source_span": {
+        "source_filename": "lech202.pdf",
+        "source_sha256": "e7aedb4059f435db596bd76015684fa1186be8d6bee4ee4a6c3f2e81f58585be",
+        "page_number": 9,
+        "start_offset": 1211,
+        "end_offset": 1364,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "2530ea2dd36ff5326536135076a4de13637ac36799e743ec5dc99f73034ce28b"
+      },
+      "source_text": "The reaction of\nGrignard reagents\nwith methanal\nproduces a primary\nalcohol, with other\naldehydes, secondary\nalcohols and with\nketones, tertiary\nalcohols.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "After addition of a Grignard reagent to a ketone and subsequent hydrolysis, which class of alcohol is obtained?",
+        "answer": "A tertiary alcohol.",
+        "explanation": "The carbonyl carbon in a ketone already bears two carbon groups. Addition of a Grignard reagent adds a third, and hydrolysis gives the hydroxyl group.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 7,
+        "chapter_name": "Alcohols, Phenols and Ethers",
+        "topic": "Grignard synthesis of alcohols",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "a0c2397adc37bd4e21bf18da432ea9cfb8a991811fc4b5877ac62a4337520f9c",
+      "parent_candidate_digest": "28e8dff470b99c783bcec7c61133c0ac0766ce8b514b93ce2a4c609d6fc706dd",
+      "source_id": "29654215ae1346518df5b2ded3289470a700932bfc1b9d13ed823bb2660d6339",
+      "source_span": {
+        "source_filename": "lech202.pdf",
+        "source_sha256": "e7aedb4059f435db596bd76015684fa1186be8d6bee4ee4a6c3f2e81f58585be",
+        "page_number": 11,
+        "start_offset": 246,
+        "end_offset": 538,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "0aee4ee298945226344ecbe8c0012cf4e199215ce101fa4a15452dad7ff90cf1"
+      },
+      "source_text": "The boiling points of alcohols and phenols increase with increase in the\nnumber of carbon atoms (increase in van der Waals forces). In alcohols,\nthe boiling points decrease with increase of branching in carbon chain\n(because of decrease in van der Waals forces with decrease in surface\narea).",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Why do more highly branched isomeric alcohols generally have lower boiling points?",
+        "answer": "Branching reduces effective surface contact and weakens dispersion forces.",
+        "explanation": "Less effective intermolecular surface contact generally means weaker dispersion attractions, so less energy is needed for vaporisation.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 7,
+        "chapter_name": "Alcohols, Phenols and Ethers",
+        "topic": "Branching and boiling point",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "522994b0421f498876944a374788835d45ce9ba867dc141ffe71aadfa2592e7e",
+      "parent_candidate_digest": "23451bb0ae72a46d40cd7b1e07fdba966aa13cbb0354d8237abe2728dfdc0c14",
+      "source_id": "964e515d76ec31a3d3d1041293b4d12466986f9cfbefb1e0a68a775a8821a357",
+      "source_span": {
+        "source_filename": "lech202.pdf",
+        "source_sha256": "e7aedb4059f435db596bd76015684fa1186be8d6bee4ee4a6c3f2e81f58585be",
+        "page_number": 12,
+        "start_offset": 166,
+        "end_offset": 462,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "1d65741f4fe689d85044e3684974280a5c04009d6094f82bc1ab1887bb95ed9e"
+      },
+      "source_text": "Solubility of alcohols and phenols in\nwater is due to their ability to form\nhydrogen bonds with water molecules\nas shown. The solubility decreases with\nincrease in size of alkyl/aryl (hydro-\nphobic) groups. Several of the  lower\nmolecular mass alcohols are miscible\nwith water in all proportions.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Why does water solubility generally decrease as the alkyl group of an alcohol becomes larger?",
+        "answer": "The larger hydrophobic group makes the molecule less compatible with water.",
+        "explanation": "The hydroxyl group can hydrogen-bond with water, but a larger nonpolar group reduces overall aqueous solubility.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 7,
+        "chapter_name": "Alcohols, Phenols and Ethers",
+        "topic": "Water solubility of alcohols",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "2003af119d8743fed7d25e2153509c54a66aecdf730049cb0545e38423635b0c",
+      "parent_candidate_digest": "aea540639a52d344153ad74badbf17825aeb882ab167d8ecad107fc1440ee44e",
+      "source_id": "b848a6f9ddeec1272b8246e5a3d4b0fcb8d15573e25f93b6a00d1defe463494e",
+      "source_span": {
+        "source_filename": "lemh101.pdf",
+        "source_sha256": "9d2abedec1052e72b51edbe1fe902f070f1debfca02c80d4d77e86003097848a",
+        "page_number": 5,
+        "start_offset": 201,
+        "end_offset": 317,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "be1406bf34050451238d43858f288c6ac2cdbfa2e90f3637758281fad5d65b7c"
+      },
+      "source_text": "Similarly, (a, b) ∈ R and (b, c) ∈ R ⇒ all elements a, b, c, must be\neither even or odd simultaneously ⇒ (a, c) ∈ R.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "On the integers, the relation a R b defined by a and b having the same parity is transitive.",
+        "answer": "true",
+        "explanation": "If a and b have the same parity and b and c have the same parity, then a and c have the same parity.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 1,
+        "chapter_name": "Relations and Functions",
+        "topic": "Transitivity of relations",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "a88b6197f18dd1a3f1c1566c373add31b2ebf7895a9b54a8dc97847c180eadb4",
+      "parent_candidate_digest": "75fe042dfa3833617aabced34396e6ad051b752310f31094ff5a25bc59f2b51c",
+      "source_id": "d1d801c8ee0a4f74463ca55bb2046d37e8ba1c92fb36e6cda856dc1d3925a379",
+      "source_span": {
+        "source_filename": "lemh101.pdf",
+        "source_sha256": "9d2abedec1052e72b51edbe1fe902f070f1debfca02c80d4d77e86003097848a",
+        "page_number": 7,
+        "start_offset": 30,
+        "end_offset": 145,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "3c19f46739f9b6fe20506d8c1d286139d8002111c5658d086716b4c1e944dac9"
+      },
+      "source_text": "Let R be the relation in the set {1, 2, 3, 4} given by R = {(1, 2), (2, 2), (1, 1), (4,4),\n(1, 3), (3, 3), (3, 2)}.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "On A = {1, 2, 3, 4}, let R = {(1,2),(2,2),(1,1),(4,4),(1,3),(3,3),(3,2)}. Is R reflexive, symmetric and transitive?",
+        "answer": "Reflexive and transitive, but not symmetric.",
+        "explanation": "All four diagonal pairs are present. (1,2) is present but (2,1) is absent. The only nontrivial chain of distinct elements, 1→3→2, has the required pair (1,2). All chains involving diagonal pairs also satisfy transitivity.",
+        "options": []
+      },
+      "difficulty": "medium",
+      "marks": 2,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 1,
+        "chapter_name": "Relations and Functions",
+        "topic": "Properties of relations",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "1668a5ad3ecc7afe0d1f252bd3977602578ef7483ff1258cf68860acbe8d3b01",
+      "parent_candidate_digest": "ad7b72090ac001d75d0d428e53d36bf98ff0a63a7e6a9a999bea8bd0bd0ed713",
+      "source_id": "8ba2725fd34d0cad13d9eada5072b9860b75ddfdf256c8797ce48349225bb22b",
+      "source_span": {
+        "source_filename": "lemh101.pdf",
+        "source_sha256": "9d2abedec1052e72b51edbe1fe902f070f1debfca02c80d4d77e86003097848a",
+        "page_number": 12,
+        "start_offset": 128,
+        "end_offset": 255,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "5ef97bdec3d12a61c7795dcbb8ea25e9fddd6cb9e8bee8600e131c41c8e49245"
+      },
+      "source_text": "Then the composition of\nf and g, denoted by gof, is defined as the function gof : A\n → C given by\ngof (x) = g(f (x)), ∀  x ∈ A.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "If f:A→B and g:B→C, how is the composition g∘f defined?",
+        "answer": "(g∘f)(x) = g(f(x)) for every x ∈ A.",
+        "explanation": "First apply f to x in A and then apply g to the resulting element of B; the result belongs to C.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 1,
+        "chapter_name": "Relations and Functions",
+        "topic": "Composition of functions",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "433e162470d10f2d6c5809d441911226b18df8626649fbcb8bc8eeb84cccd930",
+      "parent_candidate_digest": "68cef6bbb09733eaa9508570410c05d22a940898faa5b53d5bb454e236d8c1e6",
+      "source_id": "edbcccfda5b3dee8ab205a45968385e40d138a19159ab46eadff24dce3204f44",
+      "source_span": {
+        "source_filename": "lemh101.pdf",
+        "source_sha256": "9d2abedec1052e72b51edbe1fe902f070f1debfca02c80d4d77e86003097848a",
+        "page_number": 14,
+        "start_offset": 496,
+        "end_offset": 630,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "8f2c1c502c1a9c8b89724afcc653a727889ef0f3f774e3736e0aed6f58309c9a"
+      },
+      "source_text": "Further, (a, b) ∈ R and (b, c) ∈ R ⇒ f (a) = f (b) and f (b) = f (c) ⇒ f (a)\n= f (c) ⇒ (a, c) ∈ R, which implies that R is transitive.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "For a function f on a set A, the relation a R b defined by f(a) = f(b) is transitive.",
+        "answer": "true",
+        "explanation": "If f(a) = f(b) and f(b) = f(c), then f(a) = f(c). Hence a R c.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 1,
+        "chapter_name": "Relations and Functions",
+        "topic": "Transitivity of equality relations",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "b21497550aa56f9ae39e091ebcb74df203750d73bb8ac7430965efbb0c9e7ce5",
+      "parent_candidate_digest": "b45e4b73b40be067fcd0fe46de151c7a01b2480f5a008f51e0e1376b748f7a54",
+      "source_id": "2e5c6119f60b2936b4855e04c4e70d4474d5b68cb19f165e150436b213d5e487",
+      "source_span": {
+        "source_filename": "lemh103.pdf",
+        "source_sha256": "8d19ddd4eeeedb09d85a4aaedb8eef08f1642d9b48986ea80cc654008e2c5450",
+        "page_number": 36,
+        "start_offset": 29,
+        "end_offset": 225,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "d86f230788de1f6701e2d8b79715714fec6040fac4fcebaeb89d05c165121e61"
+      },
+      "source_text": "A rectangular matrix does not possess inverse matrix, since for products BA\nand AB to be defined and to be equal, it is necessary that matrices A and B\nshould be square matrices of the same order.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "A non-square matrix cannot have an ordinary two-sided matrix inverse.",
+        "answer": "true",
+        "explanation": "For an m×n matrix A, a two-sided inverse B would require AB = I_m and BA = I_n. Rank constraints imply m ≤ n and n ≤ m, hence m = n.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 3,
+        "chapter_name": "Matrices",
+        "topic": "Two-sided matrix inverses",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "c8396d70488e68761ed3182091b52d4f2d781c35db29a42ccbe4b8f70fb9bd19",
+      "parent_candidate_digest": "f11993a559021eb0ed6d589e36d3fd9f0320ee4702e2c2ee52b3fd8846d50961",
+      "source_id": "ec4cb678e2ea5dff630941eaa1eb18d291b5af55d504318ab07e1757763e159f",
+      "source_span": {
+        "source_filename": "lemh103.pdf",
+        "source_sha256": "8d19ddd4eeeedb09d85a4aaedb8eef08f1642d9b48986ea80cc654008e2c5450",
+        "page_number": 36,
+        "start_offset": 727,
+        "end_offset": 1028,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "d86f230788de1f6701e2d8b79715714fec6040fac4fcebaeb89d05c165121e61"
+      },
+      "source_text": "Proof From the definition of inverse of a matrix, we have\n(AB) (AB)–1 = 1\nor A–1 (AB) (AB) –1 = A–1I (Pre multiplying both sides by A–1)\nor (A–1A) B (AB) –1 = A –1 (Since A–1 I = A–1)\nor IB (AB) –1 = A –1\nor B (AB) –1 = A –1\nor B–1 B (AB) –1 = B–1 A–1\nor I (AB) –1 = B–1\nA–1\nHence (AB)–1 = B–1 A –1\n1.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "For invertible square matrices A and B of the same order, what is (AB)⁻¹?",
+        "answer": "B⁻¹A⁻¹.",
+        "explanation": "Multiplying AB by B⁻¹A⁻¹ gives AIA⁻¹ = I; multiplication in the opposite order also gives I.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 3,
+        "chapter_name": "Matrices",
+        "topic": "Inverse of a matrix product",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "055fcb49bc42d498da0272a587adaa50d321ded8c34fa638df57724e44e84546",
+      "parent_candidate_digest": "192205e67062e600b48691b2ed23c54cc2709e32dbf2354669515880e545e2db",
+      "source_id": "750235aeea020651754d4136aa139f88db9bc784f7602036abff520b5d925e8a",
+      "source_span": {
+        "source_filename": "lemh104.pdf",
+        "source_sha256": "919d031e5c8a8cea13361d0ecd3791064d85b58bf315470c952a6fd60593e386",
+        "page_number": 9,
+        "start_offset": 350,
+        "end_offset": 444,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "3ab24af061d4fbbb4bb5ad08e69634a86ec81077650dece08a36e13e2e55a889"
+      },
+      "source_text": "Remark Minor of an element of a determinant of order n(n ≥ 2) is a determinant of\norder\nn – 1.",
+      "origin": "correction_pool",
+      "question_type": "fill_blank",
+      "question": {
+        "question": "The minor of an element of an n×n determinant (n ≥ 2) is a determinant of order ____.",
+        "answer": "n − 1",
+        "explanation": "Deleting the element's row and column leaves an (n−1)×(n−1) matrix.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 4,
+        "chapter_name": "Determinants",
+        "topic": "Order of a minor",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "4cd80af560b46795348e6cfa30d97bea04305e38a67714d01f8fb18e24354cea",
+      "parent_candidate_digest": "8fb95bb74592f7bd5288c7f01a725b8c7ac6800026a93aad3d8629309ba946cc",
+      "source_id": "21215215ba79a8e614059e0e2b3f966a5a2ba351f7a4205c60460a305a408aaf",
+      "source_span": {
+        "source_filename": "lemh201.pdf",
+        "source_sha256": "bc4b4a0b2d3ec8d71d479c0ea549969028c2ac28d3613e97a888e2845144112f",
+        "page_number": 1,
+        "start_offset": 899,
+        "end_offset": 1075,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "0170198551afe8f3666fbfce8a9e9d8b07199352042a579a07f3dad378c47f78"
+      },
+      "source_text": "Further, the formula that gives\nall these anti derivatives is called the indefinite integral of the function and such\nprocess of finding anti derivatives is called integration.",
+      "origin": "correction_pool",
+      "question_type": "fill_blank",
+      "question": {
+        "question": "The process of finding antiderivatives of a function is called ____.",
+        "answer": "integration",
+        "explanation": "An indefinite integral represents the family of antiderivatives of the function.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 7,
+        "chapter_name": "Integrals",
+        "topic": "Indefinite integration",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "8905adda8c98fe2f9d9461e24be6cb65857b962a721803b3fd862440d65709e3",
+      "parent_candidate_digest": "bf14bb6cd1c48a0b0b6a42f43666f49b13443706f51cf433addf064825a19ae6",
+      "source_id": "63a83b782649a1107a7d1985d22d5c99eb33ef9e779414d0f5c8dfb94e764d61",
+      "source_span": {
+        "source_filename": "lemh204.pdf",
+        "source_sha256": "c41979c010dd06c60aebf29e2a22ff211eff8e5aa64e6f23377dcdf9afcee985",
+        "page_number": 2,
+        "start_offset": 500,
+        "end_offset": 630,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "7b3a50c43ab997d1e2a251009d8698ce1fd6ad1776b827c5f5e21d5feb5d4661"
+      },
+      "source_text": "The point A from where the vector  starts is called its initial point, and the\npoint B where it ends is called its terminal point.",
+      "origin": "correction_pool",
+      "question_type": "fill_blank",
+      "question": {
+        "question": "In the directed vector from A to B, the point B is called the ____.",
+        "answer": "terminal point",
+        "explanation": "A is the initial point and B is the terminal point of the directed vector.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 10,
+        "chapter_name": "Vector Algebra",
+        "topic": "Directed vectors",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "3c6330731c9736c137d42b49dda7a6c9d2ecfca5f02de180a6b5f51a03989ce0",
+      "parent_candidate_digest": "2b93846d94115ac8bb4e80b3cfee8b3e74ee6b1f0bc9a5a33797438e72bd96d1",
+      "source_id": "044c704bcf7621901fb7c3e3aabb843ea27d85e107ea758513cc0c17a77dc019",
+      "source_span": {
+        "source_filename": "lemh204.pdf",
+        "source_sha256": "c41979c010dd06c60aebf29e2a22ff211eff8e5aa64e6f23377dcdf9afcee985",
+        "page_number": 3,
+        "start_offset": 176,
+        "end_offset": 309,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "695bb93c18819cabbd04581dbfa34f15d2a0c7b77d8bbb7a549c4945fc1f86ff"
+      },
+      "source_text": "The angles α,\nβ, γ made by the vector  with the positive directions of x, y and z-axes respectively,\nare called its direction angles.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "What are the angles made by a nonzero vector with the positive x-, y- and z-axes called?",
+        "answer": "Direction angles.",
+        "explanation": "The three direction angles specify the vector's orientation relative to the coordinate axes.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 10,
+        "chapter_name": "Vector Algebra",
+        "topic": "Direction angles",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "c1e5e557c067a6342c0870d910b684c8a07a8a6600daba5c805a06c9abe1e006",
+      "parent_candidate_digest": "750b858e982886b42b1b31b22faede5a8447f5add2fa84313322cbeb3f7942eb",
+      "source_id": "4a42ee872469ec2ff45405396c8c115fbbf827fc81a590d951760539890a4762",
+      "source_span": {
+        "source_filename": "leph101.pdf",
+        "source_sha256": "ebfbdf8057d7e855385b1720c1771a89d807cb45f5f3b7b79d530f1e8880209f",
+        "page_number": 5,
+        "start_offset": 44,
+        "end_offset": 134,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "cf51258dbad44489a80d55e740585f7c7f0223c0c06752591dbc78d38d883bb7"
+      },
+      "source_text": "Sometimes nature creates charged particles: a neutron turns\ninto a proton and an electron.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "In beta-minus decay of a free neutron, how do the charges of the emitted electron and the resulting proton compare?",
+        "answer": "They have equal magnitudes and opposite signs.",
+        "explanation": "The proton has charge +e and the electron −e; an electron antineutrino is also emitted and is electrically neutral.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 1,
+        "chapter_name": "Electric Charges and Fields",
+        "topic": "Charge conservation",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "bdc5304e976079f7cf7bf060f73b3fb22ba99f53354029f66d499e36db8ee8f9",
+      "parent_candidate_digest": "e72dd758c2ebbfe7627203af8dd8dd2a6d601a40d6fde5c214f8a29eddd48e48",
+      "source_id": "3cd6f327cdffb4856580a6485af27a2bc91c553bf1b8cee4aab63bccd1f4769c",
+      "source_span": {
+        "source_filename": "leph101.pdf",
+        "source_sha256": "ebfbdf8057d7e855385b1720c1771a89d807cb45f5f3b7b79d530f1e8880209f",
+        "page_number": 11,
+        "start_offset": 790,
+        "end_offset": 969,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "37b7ad24ae4b5186b5734507c978ebf022889feb3020f64b62f69f7dec54c380"
+      },
+      "source_text": "At a distance r between their centres, the magnitude of the\nelectrostatic force on each is given by\nF qq\nr= ′1\n4 0\n2πε\nneglecting the sizes of spher es A and B in comparison to r.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "What is the magnitude of the electrostatic force between two point charges q₁ and q₂ separated by distance r in vacuum?",
+        "answer": "F = |q₁q₂|/(4πε₀r²).",
+        "explanation": "Coulomb's law gives a force magnitude proportional to the product of charge magnitudes and inversely proportional to the square of their separation.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 1,
+        "chapter_name": "Electric Charges and Fields",
+        "topic": "Coulomb force magnitude",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "a2e9c0a4775312c4dbed843f398c58e5ed9b76987c50b3df8db1bef3ac8f0ae4",
+      "parent_candidate_digest": "cc691de8a79695202cf247c43ea2e5e9e6441c66687bf84f35720ec463b47dda",
+      "source_id": "39eacc9ee5bcf3e8b0a84f0602c0ce7fdbd6fee52e72d2cae142f27789a4702f",
+      "source_span": {
+        "source_filename": "leph101.pdf",
+        "source_sha256": "ebfbdf8057d7e855385b1720c1771a89d807cb45f5f3b7b79d530f1e8880209f",
+        "page_number": 17,
+        "start_offset": 54,
+        "end_offset": 146,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "cfacde9bb0670f211d65caeaf3de01ff01a39147f7adc38e8e2eb17509ad5673"
+      },
+      "source_text": "There will be some time delay between the effect\n(force on q2) and the cause (motion of q1).",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "A change in the electromagnetic influence of one charge on a distant charge is not transmitted instantaneously.",
+        "answer": "true",
+        "explanation": "Electromagnetic disturbances propagate at a finite speed, so an influence cannot change instantaneously at a distant point.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 1,
+        "chapter_name": "Electric Charges and Fields",
+        "topic": "Finite electromagnetic propagation",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "40d494961e15dcea26f6b2f31ee43fd719e61dd06cfbb855b275e5ec0350f2d0",
+      "parent_candidate_digest": "a14626343c71a552955104326ae33ea7b8dbdefcf4b5d900c1d147b898d69092",
+      "source_id": "b4d026a1e728115749891fddd495f17fdf45b801127207c830926bdba95a4ee1",
+      "source_span": {
+        "source_filename": "leph101.pdf",
+        "source_sha256": "ebfbdf8057d7e855385b1720c1771a89d807cb45f5f3b7b79d530f1e8880209f",
+        "page_number": 22,
+        "start_offset": 494,
+        "end_offset": 585,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "5926d6ebd7d036a46bb5b41e24c915b5092b310ed9c7d916e8796b7f885aae91"
+      },
+      "source_text": "The orientation of area element and not\nmerely its magnitude is important in many\ncontexts.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "Both the magnitude and the orientation of an area element can matter in physical calculations.",
+        "answer": "true",
+        "explanation": "The orientation of an area element is relevant in addition to its magnitude, as in flux calculations.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 1,
+        "chapter_name": "Electric Charges and Fields",
+        "topic": "Area elements",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "4d5001f1cb9965567d3dff77fddb2bc05778eba56c7fd9edbdc8df669696b520",
+      "parent_candidate_digest": "55ce1070986a704f09a46cf9526ce39af944121a9d3ce1a3e564af4722ee7c47",
+      "source_id": "73b70552e3719a1915b5b0739d1d0a43c3f7063c4dc9d911f8e39089f942a97a",
+      "source_span": {
+        "source_filename": "leph102.pdf",
+        "source_sha256": "d69c4f007bde6809f6d9cd401ec8d7ccd3d775070408ccc5b4c37c444c8faf24",
+        "page_number": 9,
+        "start_offset": 196,
+        "end_offset": 307,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "fcf5715cf3ee4b5630425ad97ad7ab80e251b4a5db9fdbe36f145d55b04808de"
+      },
+      "source_text": "Note that the\nformula for potential used in the calculation required choosing\npotential to be zero at infinity.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "What reference value is commonly chosen for electrostatic potential at infinity for a localized charge distribution?",
+        "answer": "Zero.",
+        "explanation": "Potential differences are physical; choosing zero at infinity fixes a reference for the potential.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 2,
+        "chapter_name": "Electrostatic Potential and Capacitance",
+        "topic": "Electrostatic potential reference",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "ffedbd0f5da50b8aa6f187436e0b9f49d62c368ebc245312fe1e4cad80449fc1",
+      "parent_candidate_digest": "c1533317758de22dc60be1d1bf01aa6b3774845bd1e27eb33c5b6a1722f13023",
+      "source_id": "599dcc2ffbfc14190b78781585cacaa0f91e6d6387b6d74a977f1a4fc4b0dbbf",
+      "source_span": {
+        "source_filename": "leph102.pdf",
+        "source_sha256": "d69c4f007bde6809f6d9cd401ec8d7ccd3d775070408ccc5b4c37c444c8faf24",
+        "page_number": 27,
+        "start_offset": 1398,
+        "end_offset": 1530,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "a31f4b43e891961fbeca6a6b3acc2abd92576eab2b1ff508dbbe33a0f735f8b7"
+      },
+      "source_text": "The left plate of C1 and the right plate of C2\nare connected to two terminals of a battery and\nhave charges Q and –Q , respectively.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Two initially uncharged capacitors are connected in series across a battery. If the outer plate of one has charge +Q, what is the charge on the opposite outer plate?",
+        "answer": "−Q.",
+        "explanation": "Charge transferred between the battery terminals leaves equal and opposite charges on the outer plates of the series combination.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 2,
+        "chapter_name": "Electrostatic Potential and Capacitance",
+        "topic": "Series capacitors",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "a2cf33e5ddd5b418f50cebdb0447cc2a17033f53a6a3402987fba3f5759ea48d",
+      "parent_candidate_digest": "1f7f3092a17535656df86c28523d24a514faf97d647bcee0f00f7b988fa4981b",
+      "source_id": "3616da9a9767283bae476590ea68c0c035ac9195962367e214c8cbcd751b87e9",
+      "source_span": {
+        "source_filename": "leph103.pdf",
+        "source_sha256": "a00ff04c376523c1e368ee80ef8338b615afceade4f5b293d5bb5849bb3cd894",
+        "page_number": 1,
+        "start_offset": 198,
+        "end_offset": 340,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "f9ecb77f3536b839a6a4b959a595034ed642a9db9f3c05f45d779181f356d393"
+      },
+      "source_text": "Lightning is one such phenomenon in\nwhich charges flow from the clouds to the earth through the atmosphere,\nsometimes with disastrous results.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "Cloud-to-ground lightning is an example of electrical charge transfer through the atmosphere.",
+        "answer": "true",
+        "explanation": "Cloud-to-ground lightning involves an electrical discharge between a cloud and the ground.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 3,
+        "chapter_name": "Current Electricity",
+        "topic": "Lightning and electric discharge",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "5982056f2c8c7c28e8159c7840e8deaf9a8323d6c69ccb11705eee2405b0835f",
+      "parent_candidate_digest": "526dcd81c8b554c04924bc5c60be3ffd034eaeeb6cc20ed1a4222a6c4bb35560",
+      "source_id": "b2908a8ee893ac64dc92c31d3bb25090c26b6adb92b962c91afa066e83db7b3e",
+      "source_span": {
+        "source_filename": "leph103.pdf",
+        "source_sha256": "a00ff04c376523c1e368ee80ef8338b615afceade4f5b293d5bb5849bb3cd894",
+        "page_number": 3,
+        "start_offset": 379,
+        "end_offset": 546,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "48fa65680265bfb2b24ef0cff216ab302a1fbe13b2329908f65f3a7db62ed8ac"
+      },
+      "source_text": "Suppose we now take two thin circular discs\nof a dielectric of the same radius and put\npositive charge +Q distributed over one disc\nand similarly –Q at the other disc.",
+      "origin": "correction_pool",
+      "question_type": "numerical",
+      "question": {
+        "question": "One dielectric disc has total charge +Q and another has total charge −Q. What is their combined net charge?",
+        "answer": "0.",
+        "explanation": "Adding their charges gives +Q − Q = 0.",
+        "options": []
+      },
+      "difficulty": "medium",
+      "marks": 2,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 3,
+        "chapter_name": "Current Electricity",
+        "topic": "Net electric charge",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "dd7c7b7ee53585252a76eef64b92958765cdd3a2a59ba268e78ded27e170f0f2",
+      "parent_candidate_digest": "73ad217a135205d495a7155a1f06fc36643e84eb5b2cde7ee3009b0b2ed7059b",
+      "source_id": "fe7f6371c2883c41a1107a5ccf669922e8e47a5e6dd91c057db54016f7478250",
+      "source_span": {
+        "source_filename": "leph103.pdf",
+        "source_sha256": "a00ff04c376523c1e368ee80ef8338b615afceade4f5b293d5bb5849bb3cd894",
+        "page_number": 6,
+        "start_offset": 711,
+        "end_offset": 807,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "366ef0f17c877d33e8da8e21e1401ddb57de6050e1c1fce04e456ea835100967"
+      },
+      "source_text": "Because of the drift, there will be net transport of\ncharges across any area perpendicular to E.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "A nonzero net drift of charge carriers can produce electric current through a conductor.",
+        "answer": "true",
+        "explanation": "Drift transports electric charge across a cross-section of the conductor.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 3,
+        "chapter_name": "Current Electricity",
+        "topic": "Drift current",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "354eefb8ae7487e117a5614601bb08f1615a0e6232f3270aaf8df9ce1f8cc7e3",
+      "parent_candidate_digest": "d274240b4cce564770e12145912fabe8886873d1718123492f7bbc05e49591fa",
+      "source_id": "cb95c49620f6e07a516c52b40bcdf78c25ade9428d975b07866bb062ad723c22",
+      "source_span": {
+        "source_filename": "leph103.pdf",
+        "source_sha256": "a00ff04c376523c1e368ee80ef8338b615afceade4f5b293d5bb5849bb3cd894",
+        "page_number": 8,
+        "start_offset": 1100,
+        "end_offset": 1221,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "4c861ff6b19baa62555eaf4b0171ccffe9f47c343b4d410820bd64df2e51df25"
+      },
+      "source_text": "Establishment of a current does not have to wait for electrons\nfrom one end of the conductor travelling to the other end.",
+      "origin": "correction_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "Establishing current in a conductor does not require an electron to travel from one end to the other first.",
+        "answer": "true",
+        "explanation": "Charge carriers already present in the conductor respond as the electric field is established; signal propagation is finite but much faster than typical electron drift.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 3,
+        "chapter_name": "Current Electricity",
+        "topic": "Current establishment",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "38f1d41f29cd7143a308a3f24b709d9884fe24c5bd6b1f18d7d0658956fb06e5",
+      "parent_candidate_digest": "465957fb73caeea5535b2c5c527d2bb50be288c93faae438ef38beab01f01cd9",
+      "source_id": "e2dc8a61e214037b17a59409474312ce4b4a716c0bcaec5dc30f4ee901261ca8",
+      "source_span": {
+        "source_filename": "leph103.pdf",
+        "source_sha256": "a00ff04c376523c1e368ee80ef8338b615afceade4f5b293d5bb5849bb3cd894",
+        "page_number": 12,
+        "start_offset": 657,
+        "end_offset": 770,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "72d51ad63a2b5e07ad16417df3afc8638502f078d7a28f200e469a80d1e555e4"
+      },
+      "source_text": "Since current is flowing from A to B, V(A) > V(B)\nand the potential difference across  AB is V = V(A) – V(B) > 0.",
+      "origin": "correction_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Conventional current flows from A to B through a passive resistor of positive resistance. Which point is at higher electric potential?",
+        "answer": "A.",
+        "explanation": "Ohm's law gives V(A) − V(B) = IR > 0 when I and R are positive.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 3,
+        "chapter_name": "Current Electricity",
+        "topic": "Potential drop in a resistor",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "0d7fcbab7c58e4338952f08193373bafbd0d34f0c8dce6206e539867118b881b",
+      "parent_candidate_digest": "2d041d6879ccf4bbfdac3b445f1c7cab83d598fdd12401efcbf2ec7c3d451dcf",
+      "source_id": "fbe81eab79972b5141ee161677a05e585c692d18df5192ffa14de5dc54ac2173",
+      "source_span": {
+        "source_filename": "leph201.pdf",
+        "source_sha256": "5c9570cc9f45cbe8f8d62100ccecd3370f8d8085f57041764bd1940bf467d235",
+        "page_number": 1,
+        "start_offset": 215,
+        "end_offset": 337,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "81f0f4745f3131f2871f0952b1fd62cdcaa63451922cbc0ea0c6c30cb6dca879"
+      },
+      "source_text": "Electromagnetic radiation belonging to this region of the\nspectrum (wavelength of about 400 nm to 750 nm) is called light.",
+      "origin": "correction_pool",
+      "question_type": "fill_blank",
+      "question": {
+        "question": "Electromagnetic radiation with wavelengths approximately 400–750 nm is called ____.",
+        "answer": "visible light",
+        "explanation": "The stated wavelength range approximately describes the visible portion of the electromagnetic spectrum.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 8,
+        "chapter_name": "Electromagnetic Waves",
+        "topic": "Visible spectrum",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "19c7a64f74401e4f98849c2753292b803e1a02ff0f776f33ba60a4037d147ec9",
+      "parent_candidate_digest": "db52de4d94058c3b00651433358b1fcb9e98ad92e7a57f61bc206de7ea064c82",
+      "source_id": "9a194e7118bd7460444844b2c86f0236f92af1ff8d5374f37734de58a783d0e3",
+      "source_span": {
+        "source_filename": "leph206.pdf",
+        "source_sha256": "a7e5dc3f4128097d6200a34fa6ad43260178db4d614eced95881f220cd8f7250",
+        "page_number": 7,
+        "start_offset": 1712,
+        "end_offset": 1819,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "f36686b2d7b2760e68e09beaf4af1db55c3a43c006b35df57db55ce78ddf9229"
+      },
+      "source_text": "The deliberate\naddition of a desirable impurity is called doping and the impurity atoms\nare called dopants.",
+      "origin": "correction_pool",
+      "question_type": "fill_blank",
+      "question": {
+        "question": "In semiconductor doping, the deliberately introduced impurity atoms are called ____.",
+        "answer": "dopants",
+        "explanation": "Dopants are intentionally introduced to modify the semiconductor's electrical properties.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 14,
+        "chapter_name": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+        "topic": "Semiconductor doping",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "30f694a908ea3aef6d60e19fbc3eed2feff47b067c0f55793abbd4cbbc123eb9",
+      "parent_candidate_digest": "0d13e69bbf0790b4df9226aace5f3e4e1f21bc75b65426494741e97d1e22f03d",
+      "source_id": "66c418a0cb834507cbc062152054c2863dda6463502e4e33b7b0b818455d0513",
+      "source_span": {
+        "source_filename": "lebo104.pdf",
+        "source_sha256": "d5f14fc2248860c029ab10aec2687165ed84d54917c10cd44057574f1c4bb456",
+        "page_number": 23,
+        "start_offset": 336,
+        "end_offset": 471,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "6d1d7317172360f8eb71a5cbe2d06669e62aa2f5fa59cf1a278fa3fde0d22074"
+      },
+      "source_text": "A number of disorders in human beings have been found to be associated\nwith the inheritance of changed or altered genes or chromosomes.",
+      "origin": "pending_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "What genetic changes can be associated with inherited disorders in humans?",
+        "answer": "Changes in genes or chromosomes.",
+        "explanation": "Some disorders are associated with inherited alterations of genes or chromosomes.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Biology",
+        "chapter_number": 4,
+        "chapter_name": "Principles of Inheritance and Variation",
+        "topic": "Genetic disorders",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "b9ad9fb17236d3a69ea9f157a3fe1bbf75f3b72b327a6809c514534dd0e7c80e",
+      "parent_candidate_digest": "0bd9d51f6eda0f6e07b993e02e615c96f87855f677a3f64c2775cfa0c37ed82f",
+      "source_id": "b4024c749504f347a583162ae3a7a873fa0d7b2db902d4c00cc7e80a733f208a",
+      "source_span": {
+        "source_filename": "lech102.pdf",
+        "source_sha256": "ca0f380fbfe6a0a4363251a646aafe451fe99c5fc8dba1aa9317438d2bc8705a",
+        "page_number": 28,
+        "start_offset": 505,
+        "end_offset": 633,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "6c0fd312fc9900cfde65e6660d9318df97c93c3a82e52155d92f25848655685e"
+      },
+      "source_text": "We ar e alr eady awar e that carbon dioxide pr oduced by the combustion of fossil\nfuels is resulting in the ‘Greenhouse Effect’.",
+      "origin": "pending_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "Carbon dioxide released by burning fossil fuels contributes to the greenhouse effect.",
+        "answer": "true",
+        "explanation": "Carbon dioxide absorbs outgoing infrared radiation and contributes to greenhouse warming.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Chemistry",
+        "chapter_number": 2,
+        "chapter_name": "Electrochemistry",
+        "topic": "Greenhouse effect",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "d549d151039bd70320bb1449c4d6331b38b20f79f4fdbddc5c9fa6fdaaea4df2",
+      "parent_candidate_digest": "efd18540d2599b234658c10a7d7128e9c00bd6b66534c435a2e0825925b8daad",
+      "source_id": "7b86d249e2ebdcb33f1770b4cf88104a7503da0c04f9723e529ba9a813791efb",
+      "source_span": {
+        "source_filename": "lemh101.pdf",
+        "source_sha256": "9d2abedec1052e72b51edbe1fe902f070f1debfca02c80d4d77e86003097848a",
+        "page_number": 2,
+        "start_offset": 405,
+        "end_offset": 521,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "696f7ce3a2c1496ec0b58a7afcc1ce06b57d660da32b2c2377ed5635ca917d83"
+      },
+      "source_text": "Similarly, R′ = {(a, b) : | a – b | ≥ 0} is the whole set A × A, as all pairs\n(a, b) in A × A satisfy | a – b | ≥ 0.",
+      "origin": "pending_pool",
+      "question_type": "true_false",
+      "question": {
+        "question": "For a set A of real numbers, R = {(a,b) ∈ A×A : |a−b| ≥ 0} is the universal relation on A.",
+        "answer": "true",
+        "explanation": "An absolute value is nonnegative for every pair of real numbers, so every pair in A×A belongs to R.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 1,
+        "chapter_name": "Relations and Functions",
+        "topic": "Universal relation",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "c4ba86bcb9f9fe947a02dcdf9166856b92737c6e75c01ed149427af5743b5283",
+      "parent_candidate_digest": "ea222f38fe2e70da7d6b6b19945a06e7b5296d7a486aeea521ede08fe68567a1",
+      "source_id": "579d2c41a99d70a365e4e234fe65e689919a9e9c51e31691d51834b92ec3c00f",
+      "source_span": {
+        "source_filename": "lemh101.pdf",
+        "source_sha256": "9d2abedec1052e72b51edbe1fe902f070f1debfca02c80d4d77e86003097848a",
+        "page_number": 1,
+        "start_offset": 888,
+        "end_offset": 1283,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "cfb3babe4527597e578849d43dfcaffa51c8be722b94842e2bebcf356fe5db10"
+      },
+      "source_text": "Then some\nof the examples of relations from A to B are\n(i) {(a, b) ∈ A × B: a is brother of b},\n(ii) {(a, b) ∈ A × B:\na is sister of b},\n(iii) {(a, b) ∈ A × B: age of a is greater than age of b},\n(iv) {(a, b) ∈ A × B: total marks obtained by a in the final examination is less than\nthe total marks obtained by b in the final examination},\n(v) {(a, b) ∈ A × B: a lives in the same locality as b}.",
+      "origin": "pending_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "What condition must a set of ordered pairs satisfy to be a relation from A to B?",
+        "answer": "It must be a subset of A×B.",
+        "explanation": "Every ordered pair of a relation from A to B has its first member in A and second member in B; any subset of A×B is a relation.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 1,
+        "chapter_name": "Relations and Functions",
+        "topic": "Relations between sets",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "32b6988d68a53dd685ce82c5da66fbf6208f6f0deb4727f777f89d62da602a2d",
+      "parent_candidate_digest": "29e877f53f39db094317417de614624ec66ae1e03976550a1f4c25da7410fa8a",
+      "source_id": "23b01b82b60673ab387a154a547df7eafd4cfaf17fb399e6fdf4c7913a6399c9",
+      "source_span": {
+        "source_filename": "lemh103.pdf",
+        "source_sha256": "8d19ddd4eeeedb09d85a4aaedb8eef08f1642d9b48986ea80cc654008e2c5450",
+        "page_number": 1,
+        "start_offset": 1619,
+        "end_offset": 1788,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "633430f21bc729cda204ce8f0e4bba2fe2bcd6dd0c9b3a8265a1a5872aabe14c"
+      },
+      "source_text": "We may express it as [15  6] with the understanding that first number\ninside [ ] is the number of notebooks while the other one is the number of pens possessed\nby Radha.",
+      "origin": "pending_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "A row matrix [15  6] records notebooks followed by pens. How many of each item does it represent?",
+        "answer": "15 notebooks and 6 pens.",
+        "explanation": "The first entry represents notebooks and the second represents pens.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Mathematics",
+        "chapter_number": 3,
+        "chapter_name": "Matrices",
+        "topic": "Interpretation of row matrices",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "8ca0afe21ab9a8333c3c18867a22fc7fd7eccb298aec0c32090503b35d105942",
+      "parent_candidate_digest": "df56ff3e992a62658e98cae7b56b1a8e2ed72632b3f6b11dd40d8cb8885191b6",
+      "source_id": "879f27056991c5212c99d0950f38730e58ebf3da0fbad825f971642d16b272bc",
+      "source_span": {
+        "source_filename": "leph101.pdf",
+        "source_sha256": "ebfbdf8057d7e855385b1720c1771a89d807cb45f5f3b7b79d530f1e8880209f",
+        "page_number": 1,
+        "start_offset": 532,
+        "end_offset": 677,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "96af211fbda23471018034f5ad0481370536ed944cccbada43b0e59b4222c632"
+      },
+      "source_text": "The reason for these experiences is\ndischarge of electric charges through our body, which were accumulated\ndue to rubbing of insulating surfaces.",
+      "origin": "pending_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "How can rubbing insulating surfaces contribute to a small static electric shock?",
+        "answer": "Charge can accumulate on surfaces and subsequently discharge through the body.",
+        "explanation": "Rubbing may transfer charge between materials; the accumulated charge can discharge when a conducting path is provided.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 1,
+        "chapter_name": "Electric Charges and Fields",
+        "topic": "Charging by friction",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "3e631098ee16af3f57d99afee69340cb879ee76bffb460f35e1868e828fd238b",
+      "parent_candidate_digest": "f378e9e66eb193f371cc228405bdce146508c208e2e7e7ad15d7284f3079ca8c",
+      "source_id": "4da2acebdaf15bc47c477d103b998e3b224ae7eb42df7e077f4718b0a66e9386",
+      "source_span": {
+        "source_filename": "leph102.pdf",
+        "source_sha256": "d69c4f007bde6809f6d9cd401ec8d7ccd3d775070408ccc5b4c37c444c8faf24",
+        "page_number": 2,
+        "start_offset": 158,
+        "end_offset": 364,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "be8be6c2be25235d1c4521bacb77039c5298e29bf10969efab3cd11f59294d34"
+      },
+      "source_text": "First, we assume\nthat the test charge q is so small that it does not disturb\nthe original configuration, namely the charge Q at the\norigin (or else, we keep Q fixed at the origin by some\nunspecified force).",
+      "origin": "pending_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Why is an electrostatic test charge assumed to be very small?",
+        "answer": "To avoid significantly disturbing the charge distribution being studied.",
+        "explanation": "A sufficiently small test charge minimizes its influence on the original charge configuration.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 2,
+        "chapter_name": "Electrostatic Potential and Capacitance",
+        "topic": "Test charge",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "1f2651f91ef115201634af3ad3632977ac4a5bf968c05e0b4d54b44f0a8890f0",
+      "parent_candidate_digest": "2825a690c0b527480708d03e6292a24df2a784ed97c94ecf61e7687682beede1",
+      "source_id": "2f01881084d21477d171e79f12c190fde3ae6d37c4b6b281402c724e88b11b81",
+      "source_span": {
+        "source_filename": "leph104.pdf",
+        "source_sha256": "9bea19084fa95e103eb4b22a7c008248395c022e7adae04fe11a9228067b6746",
+        "page_number": 1,
+        "start_offset": 198,
+        "end_offset": 401,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "a37368dea296f79b8ac8d715e25d163db6d38b3a4393a2d4b513b4c720051c4a"
+      },
+      "source_text": "During a lecture demonstration\nin the summer of 1820, Danish physicist Hans Christian Oersted noticed\nthat a current in a straight wire caused a noticeable deflection in a nearby\nmagnetic compass needle.",
+      "origin": "pending_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "What observation by Oersted demonstrated a magnetic effect of electric current?",
+        "answer": "A nearby compass needle deflected when current flowed through a straight wire.",
+        "explanation": "A current produces a magnetic field, which can exert a torque on a magnetic compass needle.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 4,
+        "chapter_name": "Moving Charges and Magnetism",
+        "topic": "Magnetic effect of current",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    },
+    {
+      "parent_candidate_id": "6929c0a18517a1ab8b623a66e837fad943268202039643082397b6874398c54c",
+      "parent_candidate_digest": "eedb9a399160f6610c9b82c7a375752242af6eda9546af2c64d90733caf43ac6",
+      "source_id": "1b0f7479712d4d21910ad5f6f3c0250916c11b38284bd367e2e8726ee8b3c57b",
+      "source_span": {
+        "source_filename": "leph104.pdf",
+        "source_sha256": "9bea19084fa95e103eb4b22a7c008248395c022e7adae04fe11a9228067b6746",
+        "page_number": 9,
+        "start_offset": 508,
+        "end_offset": 617,
+        "offset_basis": "cleaned_text",
+        "cleaned_page_sha256": "65a2353575d16ab87dbf6b5d917d2d1ce46ededb5855466e74faf275fd611a8f"
+      },
+      "source_text": "In the next section, we shall use the Biot-Savart law to calculate the\nmagnetic field due to a circular loop.",
+      "origin": "pending_pool",
+      "question_type": "short_answer",
+      "question": {
+        "question": "Which law can be used to calculate the magnetic field produced by a circular current loop?",
+        "answer": "Biot–Savart law.",
+        "explanation": "The Biot–Savart law gives the contribution of each current element to the magnetic field; summing or integrating around the loop gives the total.",
+        "options": []
+      },
+      "difficulty": "easy",
+      "marks": 1,
+      "proposed_metadata": {
+        "board": "CBSE",
+        "standard": 12,
+        "medium": "English",
+        "subject": "Physics",
+        "chapter_number": 4,
+        "chapter_name": "Moving Charges and Magnetism",
+        "topic": "Biot–Savart law",
+        "verification_status": "proposed_not_human_confirmed"
+      },
+      "review_method": "ChatGPT content review and rewrite against extracted source; local original text recheck required",
+      "visual_source_rechecked": false,
+      "human_approved": false,
+      "bank_eligible": false
+    }
+  ]
+}
