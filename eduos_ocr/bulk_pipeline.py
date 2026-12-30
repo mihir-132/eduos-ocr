@@ -12,6 +12,7 @@ from .model_benchmark import digest, atomic_json
 from .generation_schema import strict_json
 from .content_structuring import make_block_id, make_source_span
 from .content_cleaning import clean_pages
+from . import input_metadata as im
 from .unified_source import textbook_source
 from .unified_question import candidate
 from .candidate_validation import screen, review_template, approved, norm, extract
@@ -37,7 +38,7 @@ def file_hash(path):
     return h.hexdigest()
 
 
-def classify(name):
+def _classify_legacy(name):
     n=Path(name).name.lower()
     if n==GUJARATI_BIOLOGY:
         subject='Biology'; part=None
@@ -56,12 +57,17 @@ def classify(name):
     return dict(board='GSHSEB',standard=12,medium='Gujarati',language='guj',subject=subject,chapter_number=None,chapter_name='Unresolved chapter (whole textbook)',part=part,metadata_status='subject_and_medium_classified_chapter_unresolved')
 
 
+def classify(name):
+    return _classify_legacy(name) or im.infer_new(name)
+
+
 def inventory(root):
-    root=Path(root); rows=[]; seen={}
+    root=Path(root); rows=[]; seen={}; declared=im.read_manifest(root)
     for p in sorted(root.rglob('*')):
         if not p.is_file() or p.suffix.lower()!='.pdf': continue
-        meta=classify(p.name); sha=file_hash(p); rel=p.relative_to(root).as_posix()
-        state='selected' if meta else 'excluded_filename'
+        sha=file_hash(p); rel=p.relative_to(root).as_posix()
+        meta=declared[rel] if rel in declared else classify(p.name)
+        state='selected' if meta else ('excluded_supplement' if rel in declared or im.supplementary(p.name) else 'excluded_filename')
         if meta and sha in seen: state='duplicate_source'
         if state=='selected': seen[sha]=rel
         rows.append(dict(file=rel,sha256=sha,metadata=meta,status=state,duplicate_of=seen.get(sha) if state=='duplicate_source' else None))
@@ -124,7 +130,7 @@ def prepare(root,out,*,per_book=8,guj_per_book=24,ocr_mode='never',languages=('e
         from .content_structuring import PILOT_SOURCE_SHA256
         for r in rows:
             if r['sha256']==PILOT_SOURCE_SHA256 and r['status']=='selected': r['status']='existing_pilot'
-    config=dict(version=VERSION,implementation=file_hash(__file__),inventory=rows,per_book=per_book,guj_per_book=guj_per_book,ocr_mode=ocr_mode,languages=list(languages),skip_existing_pilot=skip_existing_pilot)
+    config=dict(version=VERSION,implementation=file_hash(__file__),metadata_implementation=file_hash(im.__file__),inventory=rows,per_book=per_book,guj_per_book=guj_per_book,ocr_mode=ocr_mode,languages=list(languages),skip_existing_pilot=skip_existing_pilot)
     plan=out/'prepare_plan.json'
     if plan.exists() and load(plan)!=config: raise ValueError('Preparation inputs changed; use a new output directory')
     if not plan.exists(): atomic_json(plan,config)
@@ -159,17 +165,21 @@ def prepare(root,out,*,per_book=8,guj_per_book=24,ocr_mode='never',languages=('e
             item.update(status='failed',error=str(e))
         audit.append(item); print(item['status'],r['file'],item.get('passages',0),flush=True)
         atomic_json(out/'inventory.json',audit)
+    atomic_json(out/'inventory.json',audit)
     dataset=dict(pages=pages,structured=dict(content_blocks=blocks),sources=sources)
     atomic_json(out/'prepared.json',dict(data=dataset,digest=digest(dataset)))
     summary=dict(files=len(rows),statuses=dict(Counter(a['status'] for a in audit)),pages=len(pages),draft_passages=len(sources),by_language=dict(Counter(s['language'] for s in sources)),by_subject=dict(Counter(s['metadata']['subject'] for s in sources)),source_approved=0)
     atomic_json(out/'prepare_summary.json',summary)
     (out/'source_review_readable.txt').write_text('DRAFT SOURCE PASSAGES - PDF COMPARISON REQUIRED\n\n'+'\n\n'.join(f'{i}. {s["span"]["source_filename"]} | PDF page {s["span"]["page_number"]} | {s["metadata"]["subject"]} | {s["source_id"]}\n{s["text"]}' for i,s in enumerate(sources,1)),encoding='utf-8')
+    if not pages: im.require_sources([],out)
+    if not sources: print('No V1 passages; run V2 preparation for selective Gujarati OCR if applicable.',flush=True)
     return summary
 
 
 def prepared(path):
     obj=load(Path(path)/'prepared.json'); d=obj['data']
     if obj['digest']!=digest(d): raise ValueError('Prepared dataset changed')
+    if not d['pages']: im.require_sources([],path)
     return d
 
 
@@ -195,7 +205,9 @@ def request_plan(data,kinds):
 def run(data,out,router,kinds,*,limit=None,resume_paused=False):
     if limit is not None and limit<1: raise ValueError('Invalid limit')
     from .reviewed_textbook import configuration
-    req=request_plan(data,kinds); plan=dict(version=VERSION,implementation=file_hash(__file__),dataset=digest(data),configuration=configuration(router),requests=req)
+    req=request_plan(data,kinds)
+    if not req: raise ValueError('No generation requests for selected sources/types')
+    plan=dict(version=VERSION,implementation=file_hash(__file__),dataset=digest(data),configuration=configuration(router),requests=req)
     fingerprint=digest(plan); expected=[(i,digest([fingerprint,r])) for i,r in enumerate(req)]
     out=Path(out); out.mkdir(parents=True,exist_ok=True); db=sqlite3.connect(out/'bulk.sqlite',timeout=0)
     try:

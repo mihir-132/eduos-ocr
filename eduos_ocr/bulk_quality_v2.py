@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from hashlib import sha256
 from . import bulk_pipeline as b
+from . import input_metadata as im
 from .candidate_validation import norm
 from .unified_question import candidate
 from .unified_source import textbook_source, validate_source
@@ -65,17 +66,17 @@ def ocr_pages(root,base,out,count,min_conf=75):
     if count<1 or not 0<=min_conf<=100: raise ValueError('Invalid OCR configuration')
     groups=defaultdict(list)
     for p in base['pages']:
-        if p['language']=='guj': groups[p['source_filename']].append(p)
+        if p['language']=='guj': groups[(p['source_filename'],p['source_sha256'])].append(p)
     if not groups: return [],[]
     paths={}
     for path in Path(root).rglob('*'):
         if path.is_file() and path.suffix.lower()=='.pdf': paths.setdefault(path.name,[]).append(path)
     settings=Settings.load(); engine=TesserocrEngine(settings); recovered=[]; audit=[]
     try:
-        for name,ps in sorted(groups.items()):
-            sha=ps[0]['source_sha256']; matches=[p for p in paths.get(name,[]) if b.file_hash(p)==sha]
+        for (name,sha),ps in sorted(groups.items()):
+            matches=[p for p in paths.get(Path(name).name,[]) if b.file_hash(p)==sha]
             if len(matches)!=1: raise ValueError('Original PDF missing or ambiguous: '+name)
-            path=matches[0]; doc=pdfium.PdfDocument(str(path)); meta=b.classify(name)
+            path=matches[0]; meta=im.page_metadata(ps); doc=pdfium.PdfDocument(str(path))
             try:
                 for n in selective_pages(len(doc),count):
                     cache=out/'ocr_cache'/sha/(str(n)+'.json'); cache.parent.mkdir(parents=True,exist_ok=True)
@@ -103,12 +104,14 @@ def ocr_pages(root,base,out,count,min_conf=75):
 
 def prepare(base,root,out,*,ocr_count=0,per_book=12):
     out=Path(out); out.mkdir(parents=True,exist_ok=True)
-    cfg=dict(version=VERSION,code=b.file_hash(__file__),baseline=digest(base),ocr_count=ocr_count,per_book=per_book,root=str(Path(root).resolve()))
+    cfg=dict(version=VERSION,code=b.file_hash(__file__),metadata_code=b.file_hash(im.__file__),bulk_code=b.file_hash(b.__file__),baseline=digest(base),ocr_count=ocr_count,per_book=per_book,root=str(Path(root).resolve()))
     plan=out/'prepare_plan.json'
     if plan.exists() and b.load(plan)!=cfg: raise ValueError('Preparation changed; use new directory')
     if per_book<1 or ocr_count<0: raise ValueError('Invalid preparation limits')
     atomic_json(plan,cfg)
-    if (out/'prepared.json').exists(): return b.load(out/'prepare_summary.json')
+    if (out/'prepared.json').exists():
+        im.require_sources(b.prepared(out)['sources'],out)
+        return b.load(out/'prepare_summary.json')
     recovered,audit=ocr_pages(root,base,out,ocr_count) if ocr_count else ([],[])
     page_map={page_key(p):p for p in base['pages']}
     for p in recovered:
@@ -119,11 +122,11 @@ def prepare(base,root,out,*,ocr_count=0,per_book=12):
     # First use identical source spans where suitable, then broaden coverage.
     pools=defaultdict(list)
     for s in base['sources']:
-        if s['language']=='eng': pools[s['span']['source_filename']].append((page_map[page_key(s['span'])],s['span']['start_offset'],s['span']['end_offset']))
+        if s['language']=='eng': pools[(s['span']['source_filename'],s['span']['source_sha256'])].append((page_map[page_key(s['span'])],s['span']['start_offset'],s['span']['end_offset']))
     by_book=defaultdict(list)
     recovered_keys={page_key(p) for p in recovered}
     for p in page_map.values():
-        if p['language']=='eng' or page_key(p) in recovered_keys: by_book[p['source_filename']].append(p)
+        if p['language']=='eng' or page_key(p) in recovered_keys: by_book[(p['source_filename'],p['source_sha256'])].append(p)
     for name,ps in by_book.items():
         for p in ps:
             for a,z in b.sentences(p): pools[name].append((p,a,z))
@@ -137,13 +140,15 @@ def prepare(base,root,out,*,ocr_count=0,per_book=12):
             block,s=make_source(p,a,z)
             if block['block_id'] in blocks and blocks[block['block_id']]!=block: raise ValueError('Block conflict')
             blocks[block['block_id']]=block; sources.append(s); seen.add(key); counts[name]+=1
-            m=s['metadata']; n=m['chapter_number']; title=TITLES.get(m['subject'],[])
-            hints[s['source_id']]=dict(chapter_name_hint=title[n-1] if s['language']=='eng' and isinstance(n,int) and 1<=n<=len(title) else None,topic_hint=' '.join(norm(t).split()[:8]),status='unverified_hint')
+            m=s['metadata']
+            hints[s['source_id']]=dict(chapter_name_hint=im.chapter_hint(dict(m,language=s["language"]),TITLES),topic_hint=' '.join(norm(t).split()[:8]),status='unverified_hint')
     data=dict(pages=list(page_map.values()),structured=dict(content_blocks=list(blocks.values())),sources=sources)
     summary=dict(pages=len(data['pages']),ocr_pages_attempted=len(audit),ocr_pages_screenable=len(recovered),draft_passages=len(sources),by_language=dict(Counter(s['language'] for s in sources)),by_subject=dict(Counter(s['metadata']['subject'] for s in sources)),rejected_source_checks=dict(rejected),source_approved=0)
     atomic_json(out/'ocr_audit.json',audit); atomic_json(out/'metadata_hints.json',hints); atomic_json(out/'prepare_summary.json',summary)
     (out/'source_review_readable.txt').write_text('DRAFT - PDF REVIEW REQUIRED\n\n'+'\n\n'.join(f'{s["source_id"]} | {s["span"]["source_filename"]} | PDF page {s["span"]["page_number"]}\n{s["text"]}' for s in sources),encoding='utf-8')
-    atomic_json(out/'prepared.json',dict(data=data,digest=digest(data))); return summary
+    atomic_json(out/'prepared.json',dict(data=data,digest=digest(data)))
+    im.require_sources(sources,out)
+    return summary
 
 
 def rule(source,kind,difficulty,marks):
@@ -249,7 +254,9 @@ def audit_csv(path,out):
 def run(data,out,router,kinds,*,limit=None,resume_paused=False):
     if limit is not None and limit<1: raise ValueError('Invalid limit')
     from .reviewed_textbook import configuration
-    req=request_plan(data,kinds); plan=dict(version=VERSION,implementation=b.file_hash(__file__),dataset=digest(data),configuration=configuration(router),requests=req)
+    req=request_plan(data,kinds)
+    if not req: raise ValueError('No generation requests for selected sources/types')
+    plan=dict(version=VERSION,implementation=b.file_hash(__file__),dataset=digest(data),configuration=configuration(router),requests=req)
     fingerprint=digest(plan); expected=[(i,digest([fingerprint,r])) for i,r in enumerate(req)]
     out=Path(out); out.mkdir(parents=True,exist_ok=True); db=sqlite3.connect(out/'bulk.sqlite',timeout=0)
     try:

@@ -17,6 +17,7 @@ def main():
         data=b.prepared(a.prepared); kinds=tuple(a.kinds.split(',')); req=q.request_plan(data,kinds)
         from collections import Counter
         print(dict(draft_requests=len(req),by_type=dict(Counter(r['kind'] for r in req)),by_language=dict(Counter(r['source']['language'] for r in req)),bank_eligible=0),flush=True)
+        if not req: p.error('No generation requests; inspect preparation output or choose supported question types')
         if a.plan_only: return
         from eduos_ocr.client_v12 import CandidateClient
         router=q.QualityRouter(CandidateClient())

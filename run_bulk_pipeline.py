@@ -30,6 +30,7 @@ def main():
     elif a.command=='generate':
         data=b.prepared(a.prepared); kinds=tuple(a.kinds.split(',')); plan=b.request_plan(data,kinds)
         print(dict(draft_requests=len(plan),source_review_status='pending',bank_eligible=0),flush=True)
+        if not plan: p.error('No generation requests; inspect preparation output or choose supported question types')
         if a.plan_only: return
         from eduos_ocr.hybrid_generation import Router,MODEL
         from eduos_ocr.client_v12 import CandidateClient
