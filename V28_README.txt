@@ -1,0 +1,7 @@
+EduOS V2.8 answer recovery (additive, Python standard library only).
+Copy the three Python files into the repository root. No existing files need replacement.
+Run: python -m unittest -v test_answer_recovery_v28
+Run: python -X utf8 run_answer_recovery_v28.py --questions output/new_demo/v267_batch/extracted_questions.json --answer-pages output/new_demo/answer_keys_v28/pages.json --output output/new_demo/v28_recovered
+Optional: python -X utf8 run_answer_fallback_v28.py --recovered output/new_demo/v28_recovered/questions_with_answers.json --output output/new_demo/v28_llm --limit 10
+Repeat fallback with same arguments to process new eligible requests; each attempt is checkpointed. Requires local Ollama server and installed qwen3:1.7b; no model is downloaded.
+Matching profile is NCERT class 11 English physics keph chapter PDFs and keph1an/keph2an supplements only. Gujarati needs its own answer source. Number, chapter, language, source name and part are checked. Edition and content alignment still need manual review. Source spans refer to extracted text; no PDF visual comparison was performed. Shared/mislabeled answer entries are deferred. Only one narrow deterministic solver (energy unit scaling) is included. LLM outputs are unverified draft proposals, not independent validation. All bank eligibility remains false. Original record IDs and source spans preserved; original records untouched. New outputs are separate from input. The fallback has unit tests for filtering and response parsing, but live Ollama inference has not been tested here.

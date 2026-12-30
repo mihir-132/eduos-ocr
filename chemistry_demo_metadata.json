@@ -1,0 +1,107 @@
+{
+  "kech101.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 1
+  },
+  "kech102.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 1
+  },
+  "kech103.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 1
+  },
+  "kech104.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 1
+  },
+  "kech105.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 1
+  },
+  "kech106.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 1
+  },
+  "kech1an.pdf": {
+    "role": "answer_key",
+    "language": "eng",
+    "subject": "Chemistry",
+    "standard": 11,
+    "part": 1,
+    "answer_for": [
+      "kech101.pdf",
+      "kech102.pdf",
+      "kech103.pdf",
+      "kech104.pdf",
+      "kech105.pdf",
+      "kech106.pdf"
+    ]
+  },
+  "kech201.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 2
+  },
+  "kech202.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 2
+  },
+  "kech203.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "eng",
+    "part": 2
+  },
+  "kech2an.pdf": {
+    "role": "answer_key",
+    "language": "eng",
+    "subject": "Chemistry",
+    "standard": 11,
+    "part": 2,
+    "answer_for": [
+      "kech201.pdf",
+      "kech202.pdf",
+      "kech203.pdf"
+    ]
+  },
+  "kech1a1.pdf": {
+    "role": "supplement",
+    "language": "eng"
+  },
+  "kech1ps.pdf": {
+    "role": "supplement",
+    "language": "eng"
+  },
+  "kech2ps.pdf": {
+    "role": "supplement",
+    "language": "eng"
+  },
+  "Std-11_Chemistry Part-1_GujaratiMedium.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "guj",
+    "part": 1
+  },
+  "Std-11_Chemistry Part-2_GujaratiMedium.pdf": {
+    "subject": "Chemistry",
+    "standard": 11,
+    "language": "guj",
+    "part": 2
+  }
+}
